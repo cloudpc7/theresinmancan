@@ -8,6 +8,8 @@
     "build": "vite build && node scripts/prerender.js",
     "lint": "eslint .",
     "test": "jest",
+    "emulators": "npm run build && firebase emulators:start --only hosting",
+    "test:hosting": "firebase emulators:exec --only hosting --project demo-resinmancan \"node --test scripts/hosting.check.js\"",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -44,6 +46,7 @@
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
+    "firebase-tools": "16.0.1",
     "globals": "^17.15.0",
     "jest": "^30.5.2",
     "jest-axe": "^11.0.0",

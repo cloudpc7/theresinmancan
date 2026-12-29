@@ -19,11 +19,10 @@ const getFileName = ({ path }) => {
 
 // React puts the tags for the head before the page itself, which starts with the layout's <div>.
 function renderPage({ path }) {
-  const location = (import.meta.env.BASE_URL ?? '/') + (path === '*' ? '404' : path.slice(1));
   const html = renderToString(
     <StrictMode>
       <Provider store={setupStore()}>
-        <App Router={StaticRouter} location={location} />
+        <App Router={StaticRouter} location={path === '*' ? '/404' : path} />
       </Provider>
     </StrictMode>,
   );

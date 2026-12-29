@@ -6,7 +6,7 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
   // functions/ has its own ESLint setup.
-  globalIgnores(['dist', 'dist-ssr', 'functions']),
+  globalIgnores(['dist', 'dist-ssr', 'functions', '.firebase']),
   {
     files: ['**/*.{js,jsx,cjs}'],
     extends: [
@@ -25,7 +25,7 @@ export default defineConfig([
     rules: { 'react-refresh/only-export-components': 'off' },
   },
   {
-    files: ['*.config.cjs', 'vite.config.js', 'scripts/**'],
+    files: ['*.config.cjs', 'scripts/**'],
     languageOptions: { globals: globals.node },
   },
 ])

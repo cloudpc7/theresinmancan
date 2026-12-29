@@ -34,7 +34,7 @@ function Layout() {
 // Router: entry-server.jsx passes one that works without a browser.
 export default function App({ Router = BrowserRouter, ...routerProps }) {
   return (
-    <Router basename={import.meta.env.BASE_URL} {...routerProps}>
+    <Router {...routerProps}>
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />

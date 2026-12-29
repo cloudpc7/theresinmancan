@@ -11,6 +11,7 @@ node_modules
 dist
 dist-ssr
 coverage
+.firebase
 *.local
 
 # Settings can hold keys one day. .env.example shows which ones there are.

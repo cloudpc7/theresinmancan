@@ -67,8 +67,8 @@ describe('the browser takes the page over', () => {
   let app;
   let errors;
   // Opens an address with the HTML that the hosting answers for it, then starts the app.
-  const open = async (address, file, files = FILES) => {
-    const page = parse(files[file]);
+  const open = async (address, file) => {
+    const page = parse(FILES[file]);
     document.head.innerHTML = page.head.innerHTML;
     document.body.innerHTML = page.body.innerHTML;
     window.history.pushState(null, '', address);
@@ -127,32 +127,5 @@ describe('the browser takes the page over', () => {
     expect(document.querySelectorAll('title')).toHaveLength(1);
     expect(document.querySelectorAll('meta[name="description"]')).toHaveLength(1);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(heading);
-  });
-
-  // GitHub Pages puts the site in a folder. Vite passes that folder on as BASE_URL.
-  describe('when the site is in a folder', () => {
-    beforeEach(() => {
-      process.env.BASE_URL = '/theresinmancan/';
-    });
-    afterEach(() => {
-      delete process.env.BASE_URL;
-    });
-
-    test('every link on a page stays in the folder', () => {
-      const links = [...parse(build()['catalogs/index.html']).querySelectorAll('a[href^="/"]')].map((link) => link.getAttribute('href'));
-      expect(links).toEqual(expect.arrayContaining(['/theresinmancan/', '/theresinmancan/catalogs', '/theresinmancan/cart']));
-      expect(links.filter((href) => !href.startsWith('/theresinmancan/'))).toEqual([]);
-    });
-
-    test.each([
-      ['/theresinmancan/', 'index.html', 'that catches the light'],
-      ['/theresinmancan/catalogs/', 'catalogs/index.html', 'Find the piece'],
-      ['/theresinmancan/catalgs', '404.html', 'Page not found'],
-    ])('%s keeps what is already on screen', async (address, file, text) => {
-      const { heading } = await open(address, file, build());
-      expect(errors).toEqual([]);
-      expect(heading).toBeInTheDocument();
-      expect(heading).toHaveTextContent(text);
-    });
   });
 });
