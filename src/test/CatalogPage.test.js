@@ -1,9 +1,10 @@
 import { renderWithProviders, screen, within, expectNoA11yViolations } from '@test-utils';
 import CatalogPage from '../app/pages/catalogs/Page.jsx';
-import { CATALOGS, getCatalogLink } from '../constants/catalogs.js';
-import { PRODUCTS } from '../constants/products.js';
 import data from '../data/collections.json';
+import { BUILT_IN_INVENTORY, getCatalogLink } from '../utils/inventory.js';
 import { getPhoto } from '../utils/photos.js';
+
+const { products: PRODUCTS, catalogs: CATALOGS } = BUILT_IN_INVENTORY;
 
 const FLOWERS = 'Natural Flowers, Wildlife and More';
 const PYRAMIDS = 'Pyramids, Pyramids and More Pyramids';
@@ -400,7 +401,7 @@ describe('a link to a collection', () => {
   });
 
   test('can open the details of a piece, with its collection behind them', async () => {
-    const { user } = renderWithProviders(<CatalogPage />, { route: getCatalogLink('silver-surfer-turtle') });
+    const { user } = renderWithProviders(<CatalogPage />, { route: getCatalogLink(CATALOGS, 'silver-surfer-turtle') });
     const collection = within(screen.getByRole('dialog', { name: OCEANIC }));
     expect(collection.getByRole('heading', { level: 3, name: 'Silver Surfer Turtle' })).toBeInTheDocument();
     await user.click(collection.getByRole('button', { name: 'Back to all pieces' }));
@@ -414,6 +415,6 @@ describe('a link to a collection', () => {
 
   test('exists for every piece, so the search can always go somewhere', () => {
     const links = CATALOGS.flatMap(({ id, pieces }) => pieces.map((piece) => `/catalogs?collection=${id}&piece=${piece.id}`));
-    PRODUCTS.forEach(({ id }) => expect(links).toContain(getCatalogLink(id)));
+    PRODUCTS.forEach(({ id }) => expect(links).toContain(getCatalogLink(CATALOGS, id)));
   });
 });

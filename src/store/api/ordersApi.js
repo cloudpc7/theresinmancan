@@ -1,4 +1,6 @@
 import { baseApi } from './baseAPI.js';
+import { selectInventory } from './productsApi.js';
+import { pickProducts } from '../../utils/inventory.js';
 import { makeTestOrder } from '../../utils/orders.js';
 import { toQueryParams } from '../../utils/toQueryParams.js';
 import { TAG, TAG_LIST_ID } from '../constants.js';
@@ -22,7 +24,7 @@ export const ordersApi = baseApi.injectEndpoints({
     createOrder: build.mutation({
       queryFn: ({ productIds }, api, extraOptions, baseQuery) =>
         import.meta.env.DEV
-          ? { data: makeTestOrder(productIds) }
+          ? { data: makeTestOrder(pickProducts(selectInventory(api.getState()).products, productIds)) }
           : baseQuery({ url: '/orders/create', method: 'POST', body: { productIds } }),
       invalidatesTags: [{ type: TAG.ORDER, id: TAG_LIST_ID }],
     }),

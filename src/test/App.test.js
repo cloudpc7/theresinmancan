@@ -2,6 +2,7 @@ import { Provider } from 'react-redux';
 import { render, screen, userEvent, waitFor, within, expectNoA11yViolations } from '@test-utils';
 import App from '../App.jsx';
 import { setupStore } from '../store/store.js';
+import { getRequests } from './firestoreAnswers.js';
 
 // The navigation and the footer link to the same pages, so tests say which one they use.
 const linkIn = (navigation, name) =>
@@ -249,7 +250,8 @@ describe('checking out with a test order', () => {
     const receipt = await checkOut(user);
     expect(receipt.getByText('#TEST')).toBeInTheDocument();
     expect(receipt.getByText(/^Green Turtle/)).toBeInTheDocument();
-    expect(fetch).not.toHaveBeenCalled();
+    // Reading the inventory is fine. Sending something would be a real order.
+    expect(getRequests().filter(([method]) => method !== 'GET')).toEqual([]);
   });
 
   test('Continue browsing goes to the catalog, with an empty cart', async () => {

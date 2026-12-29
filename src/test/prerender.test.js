@@ -10,6 +10,7 @@ import App from '../App.jsx';
 import { getFiles } from '../entry-server.jsx';
 import { setupStore } from '../store/store.js';
 import { mountApp } from '../utils/mountApp.js';
+import { answerWithInventory } from './firestoreAnswers.js';
 
 const TEMPLATE = readFileSync('index.html', 'utf8');
 const DOMAIN = 'https://example.com';
@@ -102,6 +103,13 @@ describe('the browser takes the page over', () => {
     expect(heading).toBeInTheDocument();
     expect(document.querySelectorAll('title')).toHaveLength(1);
     expect(document.querySelectorAll('meta[name="description"]')).toHaveLength(1);
+  });
+
+  test('the inventory from the database then replaces what the page was built with', async () => {
+    answerWithInventory({ collections: { pyramids: { name: 'Only pyramids' } } });
+    await open('/catalogs', 'catalogs/index.html');
+    expect(await screen.findByRole('heading', { name: 'Only pyramids' })).toBeInTheDocument();
+    expect(errors).toEqual([]);
   });
 
   test('a link to a collection opens it', async () => {

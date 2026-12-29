@@ -3,7 +3,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router';
 import FontAwesomeIcon from './FontAwesomeIcon.jsx';
 import Input from './Input.jsx';
-import { getCatalogLink } from '../constants/catalogs.js';
 import { useSearchProductsQuery } from '../store/api/productsApi.js';
 import { selectProductSearch, setProductSearch } from '../store/slices/productSearchSlice.js';
 import { useSearchQuery } from '../hooks/useSearchQuery.js';
@@ -58,10 +57,10 @@ export default function ProductSearch({ inputRef, onClose }) {
         </p>
         {items.length > 0 && (
           <ul aria-label="Search results" className="flex max-h-80 flex-col gap-0.5 overflow-y-auto">
-            {items.map(({ id, name, sold }) => (
+            {items.map(({ id, name, sold, link }) => (
               <li key={id}>
                 <Link
-                  to={getCatalogLink(id)}
+                  to={link}
                   className="block rounded-field px-2.5 py-2 hover:bg-primary-50 focus-visible:bg-primary-50"
                 >
                   {name}

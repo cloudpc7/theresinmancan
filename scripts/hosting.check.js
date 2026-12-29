@@ -48,6 +48,12 @@ test('pages are always checked for a newer version, and files with a version in 
   assert.equal(await getHeader('/fonts/dm-sans-latin.woff2', 'cache-control'), 'public, max-age=86400');
 });
 
+// Without this, browsers block the inventory and the site only shows the pieces it was built with.
+test('the site may read the inventory database, and connect to nothing else', async () => {
+  const policy = await getHeader('/', 'content-security-policy');
+  assert.equal(policy.match(/connect-src [^;]*/)[0], "connect-src 'self' https://firestore.googleapis.com");
+});
+
 test('every page has the security headers', async () => {
   for (const path of ['/', '/catalogs', '/catalgs']) {
     const { headers } = await open(path);

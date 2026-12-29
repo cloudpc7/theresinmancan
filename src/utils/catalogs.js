@@ -1,6 +1,7 @@
 const isAvailable = ({ sold }) => !sold;
 
-export const countAvailable = (pieces) => pieces.filter(isAvailable).length;
+export const getAvailable = (pieces) => pieces.filter(isAvailable);
+export const countAvailable = (pieces) => getAvailable(pieces).length;
 
 // Keeps the order otherwise.
 export const sortAvailableFirst = (pieces) => pieces.toSorted((a, b) => isAvailable(b) - isAvailable(a));

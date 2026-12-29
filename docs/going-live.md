@@ -35,6 +35,6 @@ The hosting has to:
 ## When something changes
 
 - Titles and descriptions are in `src/constants/pages.js`. A new page needs an entry there too.
-- The security rules in `firebase.json` only let the site load its own files. Anything from another address, such as analytics, a payment form or a database, has to be added to `Content-Security-Policy` there first.
+- The security rules in `firebase.json` only let the site load its own files and [the inventory](inventory.md). Anything else from another address, such as analytics or a payment form, has to be added to `Content-Security-Policy` there first.
 - The share picture is `public/share.jpg` (1200 x 630), and the icon in the browser tab is `public/favicon.svg`.
-- The text in the built pages is from the moment of the build. Once the collections come from a database, build again after changing them, so search engines see the new ones too.
+- Visitors see changes to the pieces right away, but search engines may only read what was built into the pages. Now and then, run `npm run inventory:download` and put the site online again.
