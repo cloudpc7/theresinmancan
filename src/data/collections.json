@@ -1,0 +1,517 @@
+{
+  "collections": [
+    {
+      "id": "natural-flowers-wildlife-and-more-collection",
+      "name": "Natural Flowers, Wildlife and More",
+      "description": "Pressed blooms, wild creatures and crystal landscapes to brighten a favorite shelf.",
+      "group": "garden",
+      "photo": "catalog-natural-flowers.webp",
+      "photoAlt": "A tray with a beaded wooden frame, filled with white daisies and other pressed flowers",
+      "pieces": [
+        "standing-coaster-scorpion",
+        "elephant-in-front-of-crystal-boulder-mountain",
+        "stargazing-baby-owl-sculpture",
+        "large-daisy-dandelion-and-butterfly-sphere",
+        "luminescent-full-moon-hummingbird-sculpture",
+        "dark-blue-dandelion-fantasy-garden-sphere",
+        "blue-sky-golden-flower-silver-butterfly-dream",
+        "the-happy-frog",
+        "gargantuan-industrial-bulb-lotus"
+      ]
+    },
+    {
+      "id": "pyramids",
+      "name": "Pyramids, Pyramids and More Pyramids",
+      "description": "Selenite, shells and warm light shaped into pyramids that glow on a nightstand.",
+      "group": "pyramids",
+      "photo": "catalog-pyramids.webp",
+      "photoAlt": "A clear resin pyramid with a golden cheetah face above gold flakes",
+      "pieces": [
+        "black-cheetah-selenite-golden-pyramid",
+        "edison-bulb-warm-light-pyramid",
+        "turquoise-pearlescent-shell-pyramid",
+        "fire-and-ice-red-turtle-pyramid",
+        "selenite-tower-blue-dolphin-pyramid",
+        "triple-selenite-sphere-baby-blue-dolphin-pyramid",
+        "dragonfly-over-desert-dandelion-garden-fantasy-pyramid",
+        "labradorite-sphere-emperor-scorpion-pyramid",
+        "sliced-fox-shell-megalodon-teeth-pyramid",
+        "baby-dolphins-first-swim-along",
+        "outer-space-selenite-turtle-pyramid",
+        "bulb-lotus-pyramid"
+      ]
+    },
+    {
+      "id": "oceanic-fantasy",
+      "name": "Oceanic Fantasy",
+      "description": "Sea turtles, dolphins and shells set in turquoise water you can hold.",
+      "group": "ocean",
+      "photo": "catalog-oceanic.webp",
+      "photoAlt": "A green sea turtle on a clear resin sphere, resting on turquoise resin",
+      "pieces": [
+        "turquoise-pearlescent-shell-pyramid",
+        "leaping-dolphin-fantasy-standing-coaster",
+        "green-turtle-over-turquoise-waters",
+        "selenite-tower-blue-dolphin-pyramid",
+        "large-colorful-octopus-sphere",
+        "sliced-fox-shell-megalodon-teeth-pyramid",
+        "triple-turtle-trouble",
+        "baby-dolphins-first-swim-along",
+        "outer-space-selenite-turtle-pyramid",
+        "outer-space-cosmic-dolphin",
+        "silver-surfer-turtle"
+      ]
+    },
+    {
+      "id": "butterflies-jewels-and-flowers-collection",
+      "name": "Butterflies, Jewels and Flowers",
+      "description": "Jeweled butterflies and delicate petals that catch every bit of light.",
+      "group": "garden",
+      "photo": "catalog-butterflies-jewels.webp",
+      "photoAlt": "A butterfly made of green jewels in a round, sparkling resin disc",
+      "pieces": [
+        "butterfly-dreams-standing-coaster",
+        "tabby-butterfly-over-dandelion",
+        "stargazing-baby-owl-sculpture",
+        "dragonfly-over-desert-dandelion-garden-fantasy-pyramid",
+        "large-daisy-dandelion-and-butterfly-sphere",
+        "luminescent-full-moon-hummingbird-sculpture",
+        "blue-sky-golden-flower-silver-butterfly-dream"
+      ]
+    },
+    {
+      "id": "dandelion-gardens-fantasy-collection",
+      "name": "Dandelion Gardens Fantasy",
+      "description": "Wispy dandelion gardens, each one a wish held perfectly in place.",
+      "group": "garden",
+      "photo": "catalog-dandelion.webp",
+      "photoAlt": "Four resin spheres and a resin diamond, each holding dandelion seed heads",
+      "pieces": [
+        "stargazing-baby-owl-sculpture",
+        "dragonfly-over-desert-dandelion-garden-fantasy-pyramid",
+        "large-daisy-dandelion-and-butterfly-sphere",
+        "luminescent-full-moon-hummingbird-sculpture",
+        "dark-blue-dandelion-fantasy-garden-sphere"
+      ]
+    },
+    {
+      "id": "dragonfly-dreams",
+      "name": "Dragonfly Dreams",
+      "description": "Dragonflies poised over sky blue resin, made to bring calm to any room.",
+      "group": "garden",
+      "photo": "catalog-dragonfly.webp",
+      "photoAlt": "A jeweled silver dragonfly on a tall piece of sky blue resin",
+      "pieces": [
+        "rose-quartz-sky-dragonfly-sphere-fantasy"
+      ]
+    },
+    {
+      "id": "butterfly-fantasy-collection",
+      "name": "Butterfly Fantasy",
+      "description": "Butterflies in flight among blooms, a centerpiece for any mantel.",
+      "group": "garden",
+      "photo": "catalog-butterfly-fantasy.webp",
+      "photoAlt": "A clear resin clock with two butterflies and pressed flowers around its dial",
+      "pieces": [
+        "iridescent-crystal-butterfly-fantasy-frame"
+      ]
+    },
+    {
+      "id": "seashell-symphony-collection",
+      "name": "Seashell Symphony",
+      "description": "Spiral shells suspended in clear blue, a little piece of the shore at home.",
+      "group": "ocean",
+      "photo": "catalog-seashell.webp",
+      "photoAlt": "A pearly spiral seashell inside a turquoise resin pyramid",
+      "pieces": []
+    },
+    {
+      "id": "marble-dreams",
+      "name": "Marble Dreams",
+      "description": "Glass marbles and playful figures floating in a sphere of light.",
+      "group": "marble",
+      "photo": "catalog-marble.webp",
+      "photoAlt": "A white crescent moon charm above round white marbles, in a clear and blue resin sphere",
+      "pieces": [
+        "triple-selenite-sphere-baby-blue-dolphin-pyramid"
+      ]
+    }
+  ],
+  "pieces": [
+    {
+      "id": "baby-dolphins-first-swim-along",
+      "name": "Baby Dolphin's first Swim-Along",
+      "price": 100,
+      "sold": true,
+      "thumb": "piece-baby-dolphins.webp",
+      "photo": null,
+      "photoAlt": "Two blue dolphins swimming side by side in a clear and turquoise resin pyramid",
+      "size": "7 inches tall",
+      "light": "Warm LED nightstand light, included",
+      "about": "Seven inches in height, let this majestic pyramid take your thoughts into an ocean of beauty and tranquility. Centered, a mother dolphin takes her newborn for a swim. Fluorite crystals, acrylic gems, and aquamarine stones adorn the foundation of this beautiful creation."
+    },
+    {
+      "id": "black-cheetah-selenite-golden-pyramid",
+      "name": "Black Cheetah Selenite Golden Pyramid",
+      "price": 110,
+      "sold": false,
+      "thumb": "piece-cheetah.webp",
+      "photo": "card-cheetah.webp",
+      "photoAlt": "A clear resin pyramid with a black and gold cheetah face above glowing golden chips",
+      "size": "Over 6 inches tall",
+      "light": "Warm LED nightstand light, included",
+      "about": "Cleanse, renew, recharge, beautify! Strength, power, and clarity is all yours with this outstanding piece. Over 6 inches in height, towering with intuition and desire, this pyramid is illuminated with a warm light, LED nightstand, included with purchase.",
+      "description": "Strength, power and clarity, lit by the warm LED nightstand light included."
+    },
+    {
+      "id": "blue-sky-golden-flower-silver-butterfly-dream",
+      "name": "Blue Sky, Golden Flower, Silver Butterfly Dream",
+      "price": 65,
+      "sold": true,
+      "thumb": "piece-golden-flower-butterfly.webp",
+      "photo": null,
+      "photoAlt": "A dark metal butterfly below golden flowers in a sparkling clear resin sphere",
+      "size": "3 inches across",
+      "light": "The Japanese-style LED base in the photo is sold separately",
+      "about": "One of my most prized possessions and creations, this 3-inch sphere will transform your life! The focal point is a silver butterfly, before it, two generations of golden dandelion flowers adorn the forefront. An aqua-blue stone background will illuminate the darkest of days with its beautiful creation. Never be afraid of taking a risk and allowing yourself to bloom and grow in the most beautiful of ways. This piece is a testament to this agreement. Never forget: you were born to shine!"
+    },
+    {
+      "id": "bulb-lotus-pyramid",
+      "name": "Bulb Lotus Pyramid",
+      "price": 111,
+      "sold": true,
+      "thumb": "piece-bulb-lotus-pyramid.webp",
+      "photo": null,
+      "photoAlt": "A clear light bulb rising from a lotus of clear petals, in a pale blue resin pyramid",
+      "size": null,
+      "light": null,
+      "about": "Handcrafted patience at the expense of my ego's impatience. A series that may never return, working with lightbulbs has always been an obsession of mine. Resin and lightbulbs is a mix, a relationship, that it if it were ever to be categorized, humanized, and/or labeled, it would be: tumultuous, impetuous, impossible, possible, patient, kind, arduous, ardent, but always, luminous, joyous, hopeful, and resilient. Modern nostalgia. Industrial decor. Eternal luminescence. The light bulb you'll never have to change=personal happiness."
+    },
+    {
+      "id": "butterfly-dreams-standing-coaster",
+      "name": "Butterfly Dreams Standing Coaster",
+      "price": 75,
+      "sold": false,
+      "thumb": "piece-butterfly-coaster.webp",
+      "photo": "card-butterfly-coaster.webp",
+      "photoAlt": "A black and cream butterfly in a round clear resin disc, above clear and gold crystals, on a clear stand",
+      "size": null,
+      "light": "Warm LED nightstand light, included",
+      "about": "Embellished with acrylic jewels, golden fire stones, and light teal sea glass. Dream in style with this beauty! Ethically sourced, naturally gorgeous."
+    },
+    {
+      "id": "dark-blue-dandelion-fantasy-garden-sphere",
+      "name": "Dark Blue Dandelion Fantasy Garden Sphere",
+      "price": 111,
+      "sold": false,
+      "thumb": "piece-dandelion-sphere.webp",
+      "photo": null,
+      "photoAlt": "Dandelion seed heads in a deep blue resin sphere, on a carved wooden stand",
+      "size": "4 inches across",
+      "light": "Japanese-style wooden LED base, included",
+      "about": "Two large dandelions, desert flowers, and the most beautiful, dark blue stones set the background for this stunning landscape. The largest of spheres available (4 inches in diameter), this piece can complement any piece of furniture in your home: foyer, dining table, or coffee table, this piece will take your breath away."
+    },
+    {
+      "id": "dragonfly-over-desert-dandelion-garden-fantasy-pyramid",
+      "name": "Dragonfly over Desert Dandelion Garden Fantasy Pyramid",
+      "price": 125,
+      "sold": true,
+      "thumb": "piece-dragonfly-pyramid.webp",
+      "photo": null,
+      "photoAlt": "A metal dragonfly above dandelions and yellow flowers in a glowing resin pyramid",
+      "size": null,
+      "light": null,
+      "about": "Desert dandelion. Rabbit's tobacco and status flowers. Dragonfly jeweled brooch. One of a kind and also one of the most beautiful pyramids I've ever created."
+    },
+    {
+      "id": "edison-bulb-warm-light-pyramid",
+      "name": "Edison Bulb Warm Light Pyramid",
+      "price": 95,
+      "sold": false,
+      "thumb": "piece-edison-bulb.webp",
+      "photo": null,
+      "photoAlt": "A golden light bulb inside a clear resin pyramid with gold flakes",
+      "size": "6 inches tall",
+      "light": "Warm LED nightstand light, included",
+      "about": "Six inches in height, luminous with infinite light, this piece is meant to illuminate the room, the conversation, the mind, the heart, and the soul. Spiritually driven, this endeavor withstood challenges and naysayers! Light up the room with golden joy!"
+    },
+    {
+      "id": "elephant-in-front-of-crystal-boulder-mountain",
+      "name": "Elephant in front of Crystal Boulder Mountain",
+      "price": 65,
+      "sold": false,
+      "thumb": "piece-elephant.webp",
+      "photo": "card-elephant.webp",
+      "photoAlt": "A black elephant with its trunk raised, in front of a mound of clear pale green resin crystals",
+      "size": "3 inches tall",
+      "light": "Warm LED nightstand light, included",
+      "about": "No obstacle is ever too big in the realm of spiritual work. Elephants remind us of this beautiful truth. Three inches in height, gigantic in beauty.",
+      "description": "No obstacle is too big. Three inches tall, with a warm LED night light stand."
+    },
+    {
+      "id": "fire-and-ice-red-turtle-pyramid",
+      "name": "Fire and Ice Red Turtle Pyramid",
+      "price": 100,
+      "sold": true,
+      "thumb": "piece-red-turtle.webp",
+      "photo": null,
+      "photoAlt": "A red and gold sea turtle above pale blue stones in a clear resin pyramid",
+      "size": "5.5 inches tall, with a 5 inch base",
+      "light": "Warm LED light on a wooden stand, included",
+      "about": "Every facet in this pyramid tells a tale of beauty, wonder, and contrast between the warmth of red and gold against the celestial blue stones found in the foundation of this beautiful piece. Much like lava erupting from the ocean floor, the fearlessness involved in these creations is why I have chosen this journey. Fire and ice, water and lava, let this piece illuminate any room in household!"
+    },
+    {
+      "id": "gargantuan-industrial-bulb-lotus",
+      "name": "Gargantuan Industrial Bulb Lotus",
+      "price": 175,
+      "sold": false,
+      "thumb": "piece-bulb-lotus-sphere.webp",
+      "photo": null,
+      "photoAlt": "A large clear resin sphere with light bulbs arranged like the petals of a lotus",
+      "size": "Over 6 inches across",
+      "light": null,
+      "about": "Not for the faint of heart, but yes for those that believe in engineering the impossible. Wake up, it's time to dream. Be the architect of your future TODAY. Over six inches in diameter and close to a gallon of resin, this lightbulb bouquet defies density, expectations, gravity, and limitations. A dream conjectured is not the same as a dream carried out, so always place time, energy, and consciousness for the things you are truly passionate about. This piece is a testament for that and much more. Must I say more?"
+    },
+    {
+      "id": "green-turtle-over-turquoise-waters",
+      "name": "Green Turtle over Turquoise Waters",
+      "price": 100,
+      "sold": false,
+      "thumb": "piece-green-turtle.webp",
+      "photo": "card-turtle.webp",
+      "photoAlt": "A green sea turtle swimming in a round turquoise resin sphere",
+      "size": "4 inches across",
+      "light": null,
+      "about": "Relax, love, and breathe wonder and beauty with this beautiful 4 inch sphere. Giant in size. Beautiful in its entirety. Indestructible, just like the dreams in your heart!",
+      "description": "Relax, love and breathe in the wonder of this 4 inch turquoise sphere."
+    },
+    {
+      "id": "iridescent-crystal-butterfly-fantasy-frame",
+      "name": "Iridescent Crystal Butterfly Fantasy Frame",
+      "price": 111,
+      "sold": false,
+      "thumb": "piece-butterfly-frame.webp",
+      "photo": null,
+      "photoAlt": "Small metal butterflies around a spray of blue jeweled leaves, in an oval crystal frame with pearls",
+      "size": null,
+      "light": "Crystal LED nightstand light, included",
+      "about": "From the vintage shop, your grandma's house, and probably, your mom's imagination, indulge in this one of a kind frame to elevate your household. A fusion of French crystal, Chinese jewelry, and Mexican artistry, let this be the piece that makes you stand out in all of the right ways in a worldly manner."
+    },
+    {
+      "id": "labradorite-sphere-emperor-scorpion-pyramid",
+      "name": "Labradorite Sphere Emperor Scorpion Pyramid",
+      "price": 125,
+      "sold": true,
+      "thumb": "piece-scorpion-pyramid.webp",
+      "photo": null,
+      "photoAlt": "A black scorpion below a dark stone sphere, in a resin pyramid with brown stones",
+      "size": null,
+      "light": null,
+      "about": "Large labradorite sphere. Emperor scorpion from Vietnam. Gold decorative stones and tiger eye crystal stones on all four corners."
+    },
+    {
+      "id": "large-colorful-octopus-sphere",
+      "name": "Large Colorful Octopus Sphere",
+      "price": 75,
+      "sold": true,
+      "thumb": "piece-octopus.webp",
+      "photo": null,
+      "photoAlt": "A striped glass octopus above colorful marbles in a blue resin sphere, on a round wooden light stand",
+      "size": null,
+      "light": "Color-changing LED nightstand light, included",
+      "about": "Glass octopus surrounded by individually made smaller spheres with colorful mica powder and various glass marbles."
+    },
+    {
+      "id": "large-daisy-dandelion-and-butterfly-sphere",
+      "name": "Large Daisy, Dandelion, and Butterfly Sphere",
+      "price": 75,
+      "sold": true,
+      "thumb": "piece-daisy-sphere.webp",
+      "photo": null,
+      "photoAlt": "A large white daisy, a dandelion and a pearly butterfly in a clear resin sphere",
+      "size": null,
+      "light": "Color-changing LED nightstand light, included",
+      "about": "Colorful, sparkly, and just in time for Spring!"
+    },
+    {
+      "id": "leaping-dolphin-fantasy-standing-coaster",
+      "name": "Leaping Dolphin Fantasy Standing Coaster",
+      "price": 85,
+      "sold": false,
+      "thumb": "piece-dolphin-coaster.webp",
+      "photo": null,
+      "photoAlt": "A dolphin among clear bubbles in a round blue resin disc, on a blue resin wave",
+      "size": null,
+      "light": "Color-changing LED nightstand light with a remote, included",
+      "about": "Beauty, wonder, happiness, adventure, and magic. Do dolphins possess any more whimsical characteristics?"
+    },
+    {
+      "id": "luminescent-full-moon-hummingbird-sculpture",
+      "name": "Luminescent Full Moon Hummingbird Sculpture",
+      "price": 125,
+      "sold": true,
+      "thumb": "piece-hummingbird.webp",
+      "photo": null,
+      "photoAlt": "A pearly hummingbird at a blue jeweled flower, in a round clear resin disc on a wooden light stand",
+      "size": null,
+      "light": null,
+      "about": "The ephemeral is painful because it vanishes right before our eyes for as much as we may want to keep it or love it. What about loving forever without remorse, guilt, jealousy, and/or limitation? A family heirloom from the moment of its conception, have you ever felt attachment towards something that promised abundance in such a generous way? Pass this on to your most loved one. Its conception came from a form of love that never belonged to me, regardless of my passing attachment to its eternal beauty."
+    },
+    {
+      "id": "outer-space-cosmic-dolphin",
+      "name": "Outer Space Cosmic Dolphin",
+      "price": 100,
+      "sold": true,
+      "thumb": "piece-cosmic-dolphin.webp",
+      "photo": null,
+      "photoAlt": "A dark dolphin below a pale sphere in a glowing turquoise resin cube",
+      "size": "3.5 inch cube",
+      "light": "White light on a wooden stand, included",
+      "about": "Grounded in fantasy and perhaps inspired by Lisa Frank, this series paints a picture of cosmic oceanic infinity. Let limitation take a hike, and let’s dive into our endless potential with a selenite moon and cleansing currents of unconditional love and acceptance. Dance with the divinity of your soul and indulge in your unimagined potential. Just like this joyful dolphin, you’re worth it!"
+    },
+    {
+      "id": "outer-space-selenite-turtle-pyramid",
+      "name": "Outer Space Selenite Turtle Pyramid",
+      "price": 100,
+      "sold": true,
+      "thumb": "piece-selenite-turtle.webp",
+      "photo": null,
+      "photoAlt": "A blue sea turtle in front of a white sphere, in a clear and blue resin pyramid",
+      "size": "Nearly 6 inches tall",
+      "light": "Color-changing LED light on a wooden stand, with a remote, included",
+      "about": "Swim with the divinity of your soul with this beautiful selenite sphere pyramid. Nearly six inches in height, let this beautiful piece inspire wonder, motivation, love and joy with its ethereal magic."
+    },
+    {
+      "id": "rose-quartz-sky-dragonfly-sphere-fantasy",
+      "name": "Rose Quartz Sky Dragonfly Sphere Fantasy",
+      "price": 85,
+      "sold": false,
+      "thumb": "piece-dragonfly.webp",
+      "photo": null,
+      "photoAlt": "A jeweled silver dragonfly on a clear resin sphere with green crystals",
+      "size": "3.5 inches across",
+      "light": "Warm LED nightstand light, included",
+      "about": "3.5 inches in diameter, infinite in terms of beauty, timelessness, and wonder. Indestructible by nature, this sphere will provide love, comfort, a conversation, and light at all times."
+    },
+    {
+      "id": "selenite-tower-blue-dolphin-pyramid",
+      "name": "Selenite Tower Blue Dolphin Pyramid",
+      "price": 100,
+      "sold": true,
+      "thumb": "piece-dolphin-pyramid.webp",
+      "photo": null,
+      "photoAlt": "A blue dolphin diving into turquoise water in a clear resin pyramid",
+      "size": null,
+      "light": null,
+      "about": "Currently sold out, but easily replicable and more available upon purchase/request."
+    },
+    {
+      "id": "silver-surfer-turtle",
+      "name": "Silver Surfer Turtle",
+      "price": 100,
+      "sold": true,
+      "thumb": "piece-silver-surfer-turtle.webp",
+      "photo": null,
+      "photoAlt": "A green sea turtle in a sparkling clear and blue resin sphere, on a clear light stand",
+      "size": null,
+      "light": null,
+      "about": "Swimming against the current is clearly not for everyone, but Buddy, our favorite turtle in the Pacific, came prepared for criticism from others, and clearly, did not give a flying or swimming care. We have so much to learn from these oceanic creatures, as well as from other animals in general. I may be blunt, but I will also be kind: do yourself a favor and stop caring about the opinions of others. Swim against the current. Nobody cares, but most importantly, you're doing yourself, and if the world could offer something worthwhile, it would be just that: to put yourself first and care less about the nonexistent and inconsequential opinion of others."
+    },
+    {
+      "id": "sliced-fox-shell-megalodon-teeth-pyramid",
+      "name": "Sliced Fox Shell, Megalodon Teeth Pyramid",
+      "price": 125,
+      "sold": true,
+      "thumb": "piece-fox-shell.webp",
+      "photo": null,
+      "photoAlt": "A sliced seashell above pointed shark teeth in a golden resin pyramid",
+      "size": null,
+      "light": null,
+      "about": "Sold too quickly. Duplicates available upon request and availability of materials."
+    },
+    {
+      "id": "standing-coaster-scorpion",
+      "name": "Standing Coaster Scorpion",
+      "price": 95,
+      "sold": false,
+      "thumb": "piece-scorpion.webp",
+      "photo": null,
+      "photoAlt": "A black scorpion in a round resin disc, above brown stones and pale crystals",
+      "size": "Over 5 inches tall",
+      "light": "Warm LED nightstand light, included",
+      "about": "Black onyx from Mexico, Jasper arrowhead stones, and a Vietnamese black scorpion, standing over 5 inches in height and illuminated by a warm, LED nightstand light included."
+    },
+    {
+      "id": "stargazing-baby-owl-sculpture",
+      "name": "Stargazing Baby Owl Sculpture",
+      "price": 75,
+      "sold": true,
+      "thumb": "piece-baby-owl.webp",
+      "photo": null,
+      "photoAlt": "A small owl with an amber belly on a clear resin dome covered in tiny dried flowers",
+      "size": null,
+      "light": null,
+      "about": "Dandelions, golden rabbit tobacco flowers, and brown stones with the most darling baby owl brooch ever! Inverted mushroom shape for stability and maximum lighting ability."
+    },
+    {
+      "id": "tabby-butterfly-over-dandelion",
+      "name": "Tabby Butterfly over Dandelion",
+      "price": 100,
+      "sold": true,
+      "thumb": "piece-tabby-butterfly.webp",
+      "photo": null,
+      "photoAlt": "A brown and white butterfly over a dandelion in a pale blue resin sphere",
+      "size": "4 inches across",
+      "light": "Warm LED light on a wooden stand, included",
+      "about": "Ethically sourced, this real, natural butterfly will inspire love, wonder, and fascination. If the main focal point wasn't enough, indulge in the dandelion below it. From Riverside, CA, and collected during wintertime, these beautiful flowers not only possess sacred geometry, but they will also invite positivity, wishful thinking, and successful manifestation into your life. Make a wish! Fragility meets eternity! Isn't today the best part of the dream?"
+    },
+    {
+      "id": "the-happy-frog",
+      "name": "The Happy Frog",
+      "price": 222,
+      "sold": false,
+      "thumb": "piece-happy-frog.webp",
+      "photo": null,
+      "photoAlt": "A sparkling frog on blue stones in a clear dome, with light bulbs fanned out behind it",
+      "size": "Over a foot tall",
+      "light": null,
+      "about": "When the world was at its darkest, a tadpole in the form of hope was born. Through loss, robbery, and injustice, a happy frog was somehow born, defying nature, logic, and what the collective called, \"common sense.\" Standing more than a foot tall, this piece is a testament to the darkness one's soul must endure before it can emanate a blinding source of light to the world. A happy hopping frog brooch, 13 light bulbs, and an infinite amount of love and joy were hurt in the production of this sculpture. WARNING: the presence of this piece in your room is 99.9% likely to produce smiles and/or strike up curious and joyful conversations!"
+    },
+    {
+      "id": "triple-selenite-sphere-baby-blue-dolphin-pyramid",
+      "name": "Triple Selenite Sphere Baby Blue Dolphin Pyramid",
+      "price": 111,
+      "sold": true,
+      "thumb": "piece-blue-dolphin.webp",
+      "photo": null,
+      "photoAlt": "A blue dolphin between round white stones, inside a glowing resin pyramid",
+      "size": null,
+      "light": "Your choice of a warm or color-changing LED nightstand light",
+      "about": "Dreams, all I dream about is dreams, and I dream of dolphins flying in outer space, over full moons, stars, and glimmering celestial bodies, submerged in fantasy, drowning in beauty, and sparkling with infinite potential."
+    },
+    {
+      "id": "triple-turtle-trouble",
+      "name": "Triple Turtle Trouble",
+      "price": 150,
+      "sold": true,
+      "thumb": "piece-triple-turtle.webp",
+      "photo": null,
+      "photoAlt": "Three small resin spheres in a row, each with a sea turtle inside",
+      "size": "4 inches across, each",
+      "light": "Foot-long warm LED light bar, included",
+      "about": "Large four inch diameter spheres with acrylic gems, golden stones, and an array of unique colors. Sold as a set."
+    },
+    {
+      "id": "turquoise-pearlescent-shell-pyramid",
+      "name": "Turquoise Pearlescent Shell Pyramid",
+      "price": 150,
+      "sold": false,
+      "thumb": "piece-shell-pyramid.webp",
+      "photo": "card-shell-pyramid.webp",
+      "photoAlt": "A pearly spiral seashell inside a turquoise resin pyramid",
+      "size": null,
+      "light": "Color-changing LED nightstand light, included",
+      "about": "Obscene entirely in terms of beauty. Unprecedented, never before seen or held. Yours to treasure infinitely."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+@import "./theme.css";
+@import "./reset.css";
+
+/* desktop-hover: a wide screen (lg) with a mouse. Touch screens can't hover, whatever their size. */
+@custom-variant desktop-hover (@media (width >= 64rem) and (hover: hover));
+
+/* lit: a "group", or anything inside it, while the group is under the mouse, being pressed, or holding the keyboard focus. */
+@custom-variant lit {
+  &:is(:where(.group):is(:active, :has(:focus-visible)), :where(.group):is(:active, :has(:focus-visible)) *) {
+    @slot;
+  }
+  @media (hover: hover) {
+    &:is(:where(.group):hover, :where(.group):hover *) {
+      @slot;
+    }
+  }
+}
+
+/* The page behind an open panel doesn't scroll, and keeps the scroll bar's space so nothing moves.
+   Dialog.jsx sets --scrollbar-width. */
+html:has(dialog:modal) {
+  overflow: hidden;
+  padding-right: var(--scrollbar-width, 0px);
+}

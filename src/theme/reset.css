@@ -1,0 +1,88 @@
+/* Base reset. Kept in the base layer so Tailwind utility classes still win. */
+@layer base {
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+  
+    html {
+      background-color: var(--color-neutral-background);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+  
+    body {
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+  
+    img,
+    picture,
+    video,
+    canvas,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+  
+    img,
+    video {
+      height: auto;
+    }
+  
+    input,
+    button,
+    textarea,
+    select {
+      font: inherit;
+      color: inherit;
+    }
+  
+    button {
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+  
+    a {
+      color: inherit;
+      text-decoration: inherit;
+    }
+  
+    ul,
+    ol {
+      list-style: none;
+    }
+  
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-size: inherit;
+      font-weight: inherit;
+    }
+  
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p {
+      overflow-wrap: break-word;
+    }
+  
+    table {
+      border-collapse: collapse;
+    }
+  
+    [hidden] {
+      display: none !important;
+    }
+  }
