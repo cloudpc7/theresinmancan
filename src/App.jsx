@@ -7,6 +7,7 @@ import CartPage from "./app/pages/cart/page.jsx";
 import CatalogPage from "./app/pages/catalogs/Page.jsx";
 import NotFoundPage from "./app/pages/not-found/page.jsx";
 import { getPage } from "./constants/pages.js";
+import { useInventory } from "./hooks/useInventory.js";
 import { useNavigationScroll } from "./hooks/useNavigationScroll.js";
 
 const MAIN_ID = "main-content";
@@ -15,6 +16,7 @@ const MAIN_ID = "main-content";
 // tabIndex lets the "Skip to main content" link and useNavigationScroll move focus to the page.
 function Layout() {
   useNavigationScroll(MAIN_ID);
+  useInventory(); // Loads it once for every page, and for the search in the navigation.
   const { pathname } = useLocation();
 
   return (

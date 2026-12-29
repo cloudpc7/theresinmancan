@@ -5,19 +5,20 @@ import PiecePhoto from '../../../components/PiecePhoto.jsx';
 import TextLink from '../../../components/TextLink.jsx';
 import { EMAIL } from '../../../constants/contact.js';
 import { CATALOG_LINK } from '../../../constants/navigation.js';
+import { getAvailable } from '../../../utils/catalogs.js';
 import { getOrderLink, getShippingLink } from '../../../utils/contact.js';
 import { formatCurrency } from '../../../utils/FormatCurrency.js';
 import { getSubtotal } from '../../../utils/orders.js';
 
 function CartLine({ piece, onRemove }) {
-  const { name, price, thumb, photoAlt } = piece;
+  const { name, price, sold, thumb, photoAlt } = piece;
 
   return (
     <li className="flex items-center gap-4 border-b border-primary-200 py-4 min-[112.5rem]:gap-6 min-[112.5rem]:py-6">
       <PiecePhoto src={thumb} alt={photoAlt} className="size-24 rounded-thumb p-1 text-h2 min-[112.5rem]:size-32" />
       <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
         <p className="text-label text-primary-950 min-[112.5rem]:text-card">{name}</p>
-        <p className="text-body-lg">{formatCurrency(price)}</p>
+        <p className="text-body-lg">{sold ? 'Sold' : formatCurrency(price)}</p>
         <TextLink as="button" type="button" aria-label={`Remove: ${name}`} onClick={onRemove}>
           Remove
         </TextLink>
@@ -47,7 +48,7 @@ function OrderSummary({ pieces, onCheckout, checkingOut, checkoutFailed }) {
         Questions about shipping? Write to{' '}
         <TextLink href={getShippingLink(names)}>{EMAIL}</TextLink>
       </p>
-      <Button loading={checkingOut} onClick={onCheckout}>
+      <Button loading={checkingOut} disabled={pieces.length === 0} onClick={onCheckout}>
         Checkout
       </Button>
       {checkoutFailed && (
@@ -64,6 +65,7 @@ function OrderSummary({ pieces, onCheckout, checkingOut, checkoutFailed }) {
 }
 
 // The pieces in the cart, with the total and Checkout beside them on wide screens and under them on phones.
+// A piece can be sold to someone else in the meantime. It stays in the list and says so, but isn't part of the order.
 export default function Cart({ pieces, onRemove, ...checkout }) {
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_clamp(20rem,28vw,34rem)] lg:gap-20">
@@ -72,7 +74,7 @@ export default function Cart({ pieces, onRemove, ...checkout }) {
           <CartLine key={piece.id} piece={piece} onRemove={() => onRemove(piece)} />
         ))}
       </ul>
-      <OrderSummary pieces={pieces} {...checkout} />
+      <OrderSummary pieces={getAvailable(pieces)} {...checkout} />
     </div>
   );
 }

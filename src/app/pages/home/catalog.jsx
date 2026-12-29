@@ -1,11 +1,19 @@
 import { useRef, useState } from 'react';
 import Button from '../../../components/Button.jsx';
 import Icon from '../../../components/Icon.jsx';
-import { CAROUSEL_PRODUCTS } from '../../../constants/products.js';
+import { CAROUSEL_IDS } from '../../../constants/products.js';
+import { useInventory } from '../../../hooks/useInventory.js';
 import { getSlideOffset, getSwipeStep, wrapIndex } from '../../../utils/carousel.js';
 import { classNames } from '../../../utils/classNames.js';
+import { BUILT_IN_INVENTORY, pickProducts } from '../../../utils/inventory.js';
 
-const COUNT = CAROUSEL_PRODUCTS.length;
+const COUNT = CAROUSEL_IDS.length;
+
+// It needs every sculpture to go around, so when one is gone it shows the ones the site was built with.
+const getSculptures = (products) => {
+  const sculptures = pickProducts(products, CAROUSEL_IDS).filter(({ photo }) => photo);
+  return sculptures.length === COUNT ? sculptures : pickProducts(BUILT_IN_INVENTORY.products, CAROUSEL_IDS);
+};
 
 function ArrowButton({ label, path, className, onClick }) {
   return (
@@ -32,6 +40,7 @@ function ArrowButton({ label, path, className, onClick }) {
 // limited by the window's height (--pad is the space above and below) so the whole section fits.
 // From 1800px (112.5rem) wide, the text grows too.
 export default function HomeCatalog() {
+  const sculptures = getSculptures(useInventory().products);
   const [current, setCurrent] = useState(0);
   const touchStart = useRef(null);
   const move = (step) => setCurrent((index) => wrapIndex(index + step, COUNT));
@@ -55,7 +64,7 @@ export default function HomeCatalog() {
           onTouchEnd={(event) => move(getSwipeStep(touchStart.current, event.changedTouches[0]))}
           className="grid h-[calc(var(--slide)*1.1667)] w-full touch-pan-y touch-pinch-zoom place-items-center md:h-[calc(var(--slide)*1.0909)]"
         >
-          {CAROUSEL_PRODUCTS.map(({ id, name, photo, photoAlt }, index) => {
+          {sculptures.map(({ id, name, photo, photoAlt }, index) => {
             const offset = getSlideOffset(index, current, COUNT);
             const isCurrent = offset === 0;
             return (
@@ -89,7 +98,7 @@ export default function HomeCatalog() {
           aria-atomic="true"
           className="px-5 text-center font-display text-card text-neutral-cream md:text-h3 min-[112.5rem]:text-h2"
         >
-          {CAROUSEL_PRODUCTS[current].name}
+          {sculptures[current].name}
           <span className="sr-only">{`, sculpture ${current + 1} of ${COUNT}`}</span>
         </p>
 
@@ -102,7 +111,7 @@ export default function HomeCatalog() {
             className="md:right-[calc(50%+var(--slide)*1.3636)]"
           />
           <div aria-hidden="true" className="flex gap-2">
-            {CAROUSEL_PRODUCTS.map(({ id }, index) => (
+            {sculptures.map(({ id }, index) => (
               <span
                 key={id}
                 className={classNames(

@@ -10,6 +10,9 @@
     "test": "jest",
     "emulators": "npm run build && firebase emulators:start --only hosting",
     "test:hosting": "firebase emulators:exec --only hosting --project demo-resinmancan \"node --test scripts/hosting.check.js\"",
+    "test:firestore": "firebase emulators:exec --only firestore --project demo-resinmancan \"node --test scripts/firestore.check.js\"",
+    "inventory:download": "node scripts/inventory.js download",
+    "inventory:upload": "node scripts/inventory.js upload",
     "preview": "vite preview"
   },
   "dependencies": {

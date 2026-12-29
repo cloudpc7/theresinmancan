@@ -5,27 +5,28 @@ import Button from '../../../components/Button.jsx';
 import Combobox from '../../../components/Combobox.jsx';
 import EmptyNote from '../../../components/EmptyNote.jsx';
 import Filter from '../../../components/Filter.jsx';
-import { ALL_GROUPS, CATALOG_GROUPS, CATALOGS } from '../../../constants/catalogs.js';
+import { ALL_GROUPS, CATALOG_GROUPS } from '../../../constants/catalogs.js';
+import { useInventory } from '../../../hooks/useInventory.js';
 import { searchItems } from '../../../utils/searchItems.js';
-
-const CATALOG_NAMES = CATALOGS.map(({ name }) => name);
 
 // The hero's button goes to this section's id.
 // The sides grow on very wide screens, so a card's text is never far from its photo.
 // The search and the filter replace each other, so only one of them decides what is shown.
 // openId: the collection whose panel is open from the start. openPieceId: the piece it shows, if any.
 export default function CatalogShowCase({ openId, openPieceId = null }) {
+  const { catalogs } = useInventory();
   const [group, setGroup] = useState(ALL_GROUPS);
   const [search, setSearch] = useState('');
   // The last catalog stays here after its panel closes, so the panel isn't blank while it slides out.
-  const [catalog, setCatalog] = useState(() => CATALOGS.find(({ id }) => id === openId) ?? null);
+  const [catalogId, setCatalogId] = useState(openId);
   const [pieceId, setPieceId] = useState(openPieceId);
-  const [isOpen, setIsOpen] = useState(catalog !== null);
+  const [isOpen, setIsOpen] = useState(openId !== null);
+  const catalog = catalogs.find(({ id }) => id === catalogId);
 
   const isSearching = search.trim() !== '';
   const shown = isSearching
-    ? searchItems(CATALOGS, search, ['name', 'description'])
-    : CATALOGS.filter((item) => group === ALL_GROUPS || item.group === group);
+    ? searchItems(catalogs, search, ['name', 'description'])
+    : catalogs.filter((item) => group === ALL_GROUPS || item.group === group);
 
   const showSearch = (text) => {
     setSearch(text);
@@ -40,8 +41,8 @@ export default function CatalogShowCase({ openId, openPieceId = null }) {
     event.currentTarget.closest('section').focus({ preventScroll: true });
     showGroup(ALL_GROUPS);
   };
-  const openCatalog = (item) => {
-    setCatalog(item);
+  const openCatalog = ({ id }) => {
+    setCatalogId(id);
     setPieceId(null);
     setIsOpen(true);
   };
@@ -73,7 +74,7 @@ export default function CatalogShowCase({ openId, openPieceId = null }) {
         <Combobox
           label="Search catalogs"
           allLabel="Show all catalogs"
-          options={CATALOG_NAMES}
+          options={catalogs.map(({ name }) => name)}
           value={search}
           onChange={showSearch}
           className="xl:w-90 min-[112.5rem]:w-110"

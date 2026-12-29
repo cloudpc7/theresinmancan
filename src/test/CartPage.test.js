@@ -1,11 +1,11 @@
 import { renderWithProviders, screen, within, expectNoA11yViolations } from '@test-utils';
 import CartPage from '../app/pages/cart/page.jsx';
-import { pickProducts } from '../constants/products.js';
 import { ordersApi } from '../store/api/ordersApi.js';
+import { BUILT_IN_INVENTORY, pickProducts } from '../utils/inventory.js';
 
 const ELEPHANT = 'elephant-in-front-of-crystal-boulder-mountain';
 const TURTLE = 'green-turtle-over-turquoise-waters';
-const PIECES = pickProducts([ELEPHANT, TURTLE]);
+const PIECES = pickProducts(BUILT_IN_INVENTORY.products, [ELEPHANT, TURTLE]);
 const TOTAL = `$${PIECES[0].price + PIECES[1].price}`;
 
 const ORDER = {

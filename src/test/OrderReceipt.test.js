@@ -1,6 +1,6 @@
 import { renderWithProviders, screen, within, expectNoA11yViolations } from '@test-utils';
 import OrderReceipt from '../app/pages/cart/OrderReceipt.jsx';
-import { pickProducts } from '../constants/products.js';
+import { BUILT_IN_INVENTORY, pickProducts } from '../utils/inventory.js';
 
 const ORDER = {
   orderId: '1001',
@@ -39,7 +39,7 @@ test('lists each piece with its photo, name and price', () => {
   renderReceipt();
   const lines = summary().getAllByRole('listitem');
   expect(lines).toHaveLength(2);
-  pickProducts(ORDER.productIds).forEach(({ name, price, photoAlt }, index) => {
+  pickProducts(BUILT_IN_INVENTORY.products, ORDER.productIds).forEach(({ name, price, photoAlt }, index) => {
     const line = within(lines[index]);
     expect(line.getByText(name)).toBeInTheDocument();
     expect(line.getByText(`$${price}.00`)).toBeInTheDocument();

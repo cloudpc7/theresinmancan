@@ -60,6 +60,7 @@ For the backend:
 - [ ] **Answer**: `orderId`, `createdAt`, `productIds`, `subtotal`, `shipping`, `tax` and `total`, in dollars. See
   `makeTestOrder` in `src/utils/orders.js`. The receipt leaves out shipping and tax when they are missing.
 - [ ] **Prices**: work them out on the server from the product ids, and refuse pieces that are already sold.
+- [ ] **Sold**: mark the pieces as sold in [the inventory](inventory.md), so nobody else can order them.
 - [ ] **Email and address**: nothing asks the buyer for these yet, and the design has no screen for it.
   Left for later on purpose (2026-12-29): the front end comes first.
 

@@ -10,45 +10,51 @@ It doesn't take orders yet: see [Before taking orders](#before-taking-orders).
 2. Open a terminal in this folder and run `npm install`. You only need to do this once.
 3. Run `npm run dev`, and open <http://localhost:5173> in your browser.
 
-The page updates as soon as you save a file. Checkout makes a test order here: nothing is sent or charged.
+The page updates as soon as you save a file. It shows the same pieces as the live site, from [the database](#change-the-pieces). Checkout makes a test order here: nothing is sent or charged.
 
 ## Change the pieces
 
-The pieces and collections are in [src/data/collections.json](src/data/collections.json). Make a copy of the file before you change it.
+The pieces and collections are in a database. Open [the inventory in the Firebase console](https://console.firebase.google.com/project/resinmancan/firestore/databases/-default-/data) with an account that can open the project. A change shows the next time someone opens or reloads the site, so you don't have to put the site online again.
 
-**Mark a piece as sold:** find it by name, and change `"sold": false` to `"sold": true`. The catalog then shows it as sold, after the pieces that are still for sale. If the piece is also on the home page, [replace it there](#change-the-pieces-on-the-home-page).
+**Mark a piece as sold:** under `pieces`, choose the piece and change `sold` to `true`. The catalog then shows it as sold, after the pieces that are still for sale. If the piece is also on the home page, [replace it there](#change-the-pieces-on-the-home-page). Don't delete a sold piece, unless it should disappear from the catalog.
 
-**Change a price:** change the number after `"price"`. It is in US dollars, without the $ sign.
+**Change a price or a text:** choose the piece, and change `price` or one of the texts. The price is a number in US dollars, without the $ sign.
 
 **Add a piece:**
 
-1. Put its photo in `src/assets/optimized`. A square WebP of about 500 x 500 pixels with a clear background matches the others.
-2. In `"pieces"`, copy another piece from `{` to `}`, with a comma between the two, and fill in the new one:
+1. Put its photo in `src/assets/optimized`, and [put the site online](docs/going-live.md). A square WebP of about 500 x 500 pixels with a clear background matches the others.
+2. Under `pieces`, add a document. Its id is a short name that no other piece has, such as `red-fox-pyramid`. Give it these fields:
 
-   ```json
-   {
-     "id": "red-fox-pyramid",
-     "name": "Red Fox Pyramid",
-     "price": 120,
-     "sold": false,
-     "thumb": "piece-red-fox.webp",
-     "photo": null,
-     "photoAlt": "A red fox in a clear resin pyramid",
-     "size": "6 inches tall",
-     "light": null,
-     "about": "What makes this piece special."
-   }
-   ```
+   | Field | Type | Example |
+   | --- | --- | --- |
+   | `name` | string | Red Fox Pyramid |
+   | `price` | number | 120 |
+   | `sold` | boolean | false |
+   | `photoAlt` | string | A red fox in a clear resin pyramid |
+   | `thumb` | string | piece-red-fox.webp |
+   | `about` | string | What makes this piece special. |
+   | `size` | string | 6 inches tall |
+   | `light` | string | Warm LED nightstand light, included |
 
-   - `id` must be different for every piece.
-   - `thumb` is the name of the photo file.
    - `photoAlt` describes the photo for people who can't see it.
-   - `photo` is a second, larger photo that only the home page uses.
-   - Use `null` for a `photo`, `size` or `light` you don't have.
+   - `thumb` is the name of the photo file. Without one, the piece shows an icon.
+   - Leave out `size` or `light` if you don't know it.
 
-3. Add the new `id` to the `"pieces"` list of a collection. Without this, the page breaks when someone searches for the piece.
+3. Under `collections`, choose a collection and add the new id to its `pieces` list. Until then, the site doesn't show the piece.
 
-**Check your changes.** This finds a missing photo, a wrong `id`, a piece without a collection or a forgotten comma:
+**If a change doesn't show,** check the types in the table. A piece needs the first four fields. With a mistake in one of them, the site keeps showing the piece as it was, and leaves out a new one.
+
+### Bring the file up to date
+
+[src/data/collections.json](src/data/collections.json) is a copy of the database that is built into the site. A page starts with it until the database answers, about half a second, and search engines read it. If the database can't be reached, visitors see the copy.
+
+Before you put a new version of the site online, bring the copy up to date:
+
+```
+npm run inventory:download
+```
+
+Then check it. This finds a missing photo, a wrong id or a piece without a collection:
 
 ```
 npx jest CatalogPage -t "data/collections.json"
@@ -58,7 +64,7 @@ To show the changes online, see [docs/going-live.md](docs/going-live.md).
 
 ### Change the pieces on the home page
 
-The home page shows the pieces listed in [src/constants/products.js](src/constants/products.js). It doesn't check whether they are sold, so replace a piece there when it sells. A new one needs a larger `photo` with a clear background, about 800 pixels wide. The featured cards also need a short `description`.
+The home page shows the pieces listed in [src/constants/products.js](src/constants/products.js). A featured piece that is sold says so, so replace it there when it sells. A new one needs a larger `photo` with a clear background, about 800 pixels wide. The featured cards also need a short `description`.
 
 ## Change the texts
 
@@ -92,6 +98,9 @@ Built with React, Vite, Tailwind CSS and Redux Toolkit.
 | `npm test` | Runs all tests |
 | `npm run emulators` | Builds the site and runs it like Firebase does, at <http://localhost:5000> |
 | `npm run test:hosting` | Checks the rules in `firebase.json` in the Firebase emulator, after a build |
+| `npm run test:firestore` | Checks the [inventory database](docs/inventory.md) and its rules in the Firebase emulator. Needs Java 25 or newer |
+| `npm run inventory:download` | Brings `src/data/collections.json` up to date with the inventory database |
+| `npm run inventory:upload` | Fills an empty inventory database with the pieces in `src/data/collections.json` |
 | `npm run lint` | Checks the code for mistakes |
 
 **Branches:** work on `dev`, and open a pull request to `main` when it is ready. `main` is what is online.

@@ -7,11 +7,12 @@ import FontAwesomeIcon from '../../../components/FontAwesomeIcon.jsx';
 import PiecePhoto from '../../../components/PiecePhoto.jsx';
 import TextLink from '../../../components/TextLink.jsx';
 import { CATALOG_LINK } from '../../../constants/navigation.js';
-import { pickProducts } from '../../../constants/products.js';
+import { useInventory } from '../../../hooks/useInventory.js';
 import { classNames } from '../../../utils/classNames.js';
 import { getOrderQuestionLink } from '../../../utils/contact.js';
 import { formatCurrencyWithCents } from '../../../utils/FormatCurrency.js';
 import { formatDate } from '../../../utils/FormatDate.js';
+import { pickProducts } from '../../../utils/inventory.js';
 
 const EMAIL_NOTE = 'Your receipt is on its way to your email.';
 const STEPS = ['Order received', 'Packed with care', 'On its way'];
@@ -36,6 +37,7 @@ function Amount({ label, value, className }) {
 
 function OrderSummary({ order }) {
   const titleId = useId();
+  const { products } = useInventory();
   const { productIds, subtotal, shipping, tax, total } = order;
   const amounts = [
     { label: 'Subtotal', value: subtotal },
@@ -49,7 +51,7 @@ function OrderSummary({ order }) {
         Order summary
       </h3>
       <ul className="flex flex-col gap-1.5 lg:gap-2">
-        {pickProducts(productIds).map(({ id, name, price, thumb, photoAlt }) => (
+        {pickProducts(products, productIds).map(({ id, name, price, thumb, photoAlt }) => (
           <li key={id} className="flex items-center gap-3">
             <PiecePhoto src={thumb} alt={photoAlt} className="size-11 rounded-small p-0.5 lg:size-14" />
             <p className="min-w-0 flex-1 text-label text-primary-950">{name}</p>

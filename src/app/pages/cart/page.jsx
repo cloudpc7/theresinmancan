@@ -5,15 +5,17 @@ import OrderReceipt from './OrderReceipt.jsx';
 import Button from '../../../components/Button.jsx';
 import EmptyNote from '../../../components/EmptyNote.jsx';
 import { CATALOG_LINK } from '../../../constants/navigation.js';
-import { pickProducts } from '../../../constants/products.js';
+import { useInventory } from '../../../hooks/useInventory.js';
 import { useCreateOrderMutation } from '../../../store/api/ordersApi.js';
 import { clearCart, removeFromCart, selectProductIds } from '../../../store/slices/cartSlice.js';
+import { getAvailable } from '../../../utils/catalogs.js';
+import { pickProducts } from '../../../utils/inventory.js';
 
 export default function CartPage() {
   const dispatch = useDispatch();
   const sectionRef = useRef(null);
-  const productIds = useSelector(selectProductIds);
-  const pieces = pickProducts(productIds);
+  const { products } = useInventory();
+  const pieces = pickProducts(products, useSelector(selectProductIds));
   const [message, setMessage] = useState('');
   const [createOrder, { data: order, isLoading, isError }] = useCreateOrderMutation();
   const [receiptOpen, setReceiptOpen] = useState(false);
@@ -29,7 +31,7 @@ export default function CartPage() {
 
   // The focus moves before the receipt opens, because the browser returns it there when the receipt closes.
   const checkOut = async () => {
-    const { data } = await createOrder({ productIds });
+    const { data } = await createOrder({ productIds: getAvailable(pieces).map(({ id }) => id) });
     if (!data) return;
     focusSection();
     dispatch(clearCart());
