@@ -90,11 +90,13 @@ Built with React, Vite, Tailwind CSS and Redux Toolkit.
 | `npm run dev` | Runs the site while you work on it |
 | `npm run build` | Writes the finished site to `dist`, with every page as HTML |
 | `npm test` | Runs all tests |
+| `npm run emulators` | Builds the site and runs it like Firebase does, at <http://localhost:5000> |
+| `npm run test:hosting` | Checks the rules in `firebase.json` in the Firebase emulator, after a build |
 | `npm run lint` | Checks the code for mistakes |
 
 **Branches:** work on `dev`, and open a pull request to `main` when it is ready. `main` is what is online.
 
-**Pipeline:** [ci-cd.yml](.github/workflows/ci-cd.yml) runs the lint check, all tests and the build on GitHub for `dev`, `main` and every pull request. When they pass on `main`, it also puts the site online.
+**Pipeline:** [ci-cd.yml](.github/workflows/ci-cd.yml) runs the lint check, all tests, the build and the hosting check on GitHub for `dev`, `main` and every pull request. When they pass on `main`, it also puts the site on Firebase, once GitHub [has access](docs/going-live.md#the-demo).
 
 - Pages are in `src/app/pages`, shared parts in `src/components`, and tests in `src/test`.
 - Some tests name today's pieces, prices and counts. They fail after a piece is sold, added or repriced, and need the new values.
