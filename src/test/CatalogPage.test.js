@@ -39,10 +39,10 @@ describe('the page', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Shop by collection' })).toBeInTheDocument();
   });
 
-  test('the hero describes its photo and links to the collections below it', () => {
+  test('the hero describes its photos and links to the collections below it', () => {
     renderWithProviders(<CatalogPage />);
     const hero = within(screen.getByRole('region', { name: /^Find the piece/ }));
-    expect(hero.getByRole('img')).toHaveAccessibleName(/elephant/i);
+    expect(hero.getByRole('img', { name: /elephant with long tusks/i })).toBeInTheDocument();
     const target = hero.getByRole('link', { name: 'Browse the catalogs' }).getAttribute('href').split('#')[1];
     const collections = screen.getByRole('region', { name: 'Shop by collection' });
     expect(collections).toHaveAttribute('id', target);
@@ -70,11 +70,23 @@ describe('the collections', () => {
     [DANDELION, '5 pieces, 1 available'],
     [DRAGONFLY, '1 available'],
     [BUTTERFLY, '1 available'],
-    [SEASHELL, 'No pieces listed yet'],
+    [SEASHELL, '1 available'],
     [MARBLE, 'Sold out'],
   ])('%s says "%s"', (name, status) => {
     renderWithProviders(<CatalogPage />);
     expect(card(name).getByText(status)).toBeInTheDocument();
+  });
+
+  test('a sold-out one offers to ask for a piece like it, with the email for custom pieces', () => {
+    renderWithProviders(<CatalogPage />);
+    expect(card(MARBLE).queryByRole('button')).not.toBeInTheDocument();
+    const link = card(MARBLE).getByRole('link', { name: `Ask for one like this: ${MARBLE}` });
+    expect(link).toHaveTextContent(/^Ask for one like this$/);
+    const { pathname, searchParams } = new URL(link.href);
+    expect(pathname).toBe('theresinmancan@gmail.com');
+    expect(searchParams.get('subject')).toBe('A custom piece like Marble Dreams');
+    expect(searchParams.get('body')).toContain('What should be inside:');
+    expect(link).not.toHaveAttribute('target');
   });
 
   test('describe their photos instead of repeating their names', () => {
@@ -114,6 +126,54 @@ describe('the filters', () => {
     expect(status).toHaveTextContent('2 collections shown');
     await user.click(filter('Marble'));
     expect(status).toHaveTextContent('1 collection shown');
+  });
+});
+
+describe('Available now', () => {
+  const FOR_SALE = PRODUCTS.filter(({ sold }) => !sold);
+  const pieces = () => within(screen.getByRole('list', { name: 'Pieces for sale' }));
+  const openAvailable = async () => {
+    const page = renderWithProviders(<CatalogPage />);
+    await page.user.click(filter('Available now'));
+    return page;
+  };
+
+  test('comes right after "All catalogs"', () => {
+    renderWithProviders(<CatalogPage />);
+    const names = within(screen.getByRole('group', { name: 'Filter the collections' })).getAllByRole('button');
+    expect(names.slice(0, 2).map((button) => button.textContent)).toEqual(['All catalogs', 'Available now']);
+  });
+
+  test('shows every piece for sale once, also the ones in more than one collection, and no sold ones', async () => {
+    await openAvailable();
+    expect(FOR_SALE).toHaveLength(13);
+    expect(shown().toSorted()).toEqual(FOR_SALE.map(({ name }) => name).toSorted());
+    expect(screen.queryByRole('list', { name: 'Collections' })).not.toBeInTheDocument();
+    expect(screen.getByText('13 pieces shown')).toHaveAttribute('role', 'status');
+  });
+
+  test('each one has its photo, price, details and a way to buy it', async () => {
+    const { store, user } = await openAvailable();
+    FOR_SALE.forEach(({ id, name, price, photoAlt }) => {
+      expect(card(name).getByRole('img')).toHaveAccessibleName(photoAlt);
+      expect(card(name).getByText(`$${price}`)).toBeInTheDocument();
+      expect(card(name).getByRole('link', { name })).toHaveAttribute('href', getCatalogLink(CATALOGS, id));
+    });
+    await user.click(pieces().getByRole('button', { name: 'Add to cart: The Happy Frog' }));
+    expect(store.getState().cart.productIds).toEqual(['the-happy-frog']);
+  });
+
+  // "Keep shopping" would lead to the page they are already on.
+  test('once a piece is in the cart, its card only links to the cart', async () => {
+    const { user } = await openAvailable();
+    await user.click(pieces().getByRole('button', { name: 'Add to cart: The Happy Frog' }));
+    expect(pieces().getByRole('link', { name: 'View cart' })).toHaveAttribute('href', '/cart');
+    expect(pieces().queryByRole('link', { name: 'Keep shopping' })).not.toBeInTheDocument();
+  });
+
+  test('has no accessibility violations', async () => {
+    const { container } = await openAvailable();
+    await expectNoA11yViolations(container);
   });
 });
 
@@ -197,29 +257,21 @@ describe('the collection window', () => {
   });
 
   test('a sold piece cannot be added to the cart', async () => {
-    const { collection } = await openCollection(MARBLE);
+    renderWithProviders(<CatalogPage />, { route: '/catalogs/marble-dreams' });
+    const collection = within(screen.getByRole('dialog', { name: MARBLE }));
     expect(collection.getByText('Sold')).toBeInTheDocument();
     expect(collection.queryByRole('button', { name: /cart/ })).not.toBeInTheDocument();
   });
 
-  test('a collection with no pieces offers to ask about one', async () => {
-    const { collection } = await openCollection(SEASHELL);
-    expect(collection.queryByRole('list')).not.toBeInTheDocument();
-    expect(collection.getByRole('link', { name: 'Ask about a piece' })).toHaveAttribute(
-      'href',
-      'mailto:theresinmancan@gmail.com?subject=A%20piece%20for%20Seashell%20Symphony',
-    );
-  });
-
   test('closes, and another collection can be opened', async () => {
-    const { collection, user } = await openCollection(MARBLE);
+    const { collection, user } = await openCollection(SEASHELL);
     await user.click(collection.getByRole('button', { name: 'Close' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: `View collection: ${DRAGONFLY}` }));
     expect(screen.getByRole('dialog', { name: DRAGONFLY })).toBeInTheDocument();
   });
 
-  test.each([FLOWERS, SEASHELL, MARBLE])('has no accessibility violations for %s', async (name) => {
+  test.each([FLOWERS, SEASHELL])('has no accessibility violations for %s', async (name) => {
     const { container } = await openCollection(name);
     await expectNoA11yViolations(container);
   });
@@ -390,11 +442,11 @@ test.each([
 
 describe('a link to a collection', () => {
   test('opens its window', () => {
-    renderWithProviders(<CatalogPage />, { route: '/catalogs?collection=oceanic-fantasy' });
+    renderWithProviders(<CatalogPage />, { route: '/catalogs/oceanic-fantasy' });
     expect(screen.getByRole('dialog', { name: OCEANIC })).toBeInTheDocument();
   });
 
-  test.each(['/catalogs', '/catalogs?collection=nothing-here'])('%s opens no window', (route) => {
+  test.each(['/catalogs', '/catalogs/nothing-here', '/catalogs/nothing-here/the-happy-frog'])('%s opens no window', (route) => {
     renderWithProviders(<CatalogPage />, { route });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(shown()).toEqual(ALL);
@@ -409,12 +461,12 @@ describe('a link to a collection', () => {
   });
 
   test('shows the list when the piece is not in the collection', () => {
-    renderWithProviders(<CatalogPage />, { route: '/catalogs?collection=oceanic-fantasy&piece=nothing-here' });
+    renderWithProviders(<CatalogPage />, { route: '/catalogs/oceanic-fantasy/nothing-here' });
     expect(within(screen.getByRole('dialog', { name: OCEANIC })).getByRole('list', { name: 'Pieces' })).toBeInTheDocument();
   });
 
   test('exists for every piece, so the search can always go somewhere', () => {
-    const links = CATALOGS.flatMap(({ id, pieces }) => pieces.map((piece) => `/catalogs?collection=${id}&piece=${piece.id}`));
+    const links = CATALOGS.flatMap(({ id, pieces }) => pieces.map((piece) => `/catalogs/${id}/${piece.id}`));
     PRODUCTS.forEach(({ id }) => expect(links).toContain(getCatalogLink(CATALOGS, id)));
   });
 });

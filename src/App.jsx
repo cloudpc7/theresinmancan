@@ -6,9 +6,12 @@ import HomePage from "./app/pages/home/Page.jsx";
 import CartPage from "./app/pages/cart/page.jsx";
 import CatalogPage from "./app/pages/catalogs/Page.jsx";
 import NotFoundPage from "./app/pages/not-found/page.jsx";
-import { getPage } from "./constants/pages.js";
+import { getPage, PAGES, SITE_NAME } from "./constants/pages.js";
+import { useCatalogPanel } from "./hooks/useCatalogPanel.js";
+import { useHydrated } from "./hooks/useHydrated.js";
 import { useInventory } from "./hooks/useInventory.js";
 import { useNavigationScroll } from "./hooks/useNavigationScroll.js";
+import { findPiece } from "./utils/inventory.js";
 
 const MAIN_ID = "main-content";
 
@@ -16,12 +19,16 @@ const MAIN_ID = "main-content";
 // tabIndex lets the "Skip to main content" link and useNavigationScroll move focus to the page.
 function Layout() {
   useNavigationScroll(MAIN_ID);
-  useInventory(); // Loads it once for every page, and for the search in the navigation.
-  const { pathname } = useLocation();
+  const { catalogs } = useInventory(); // Loads it once for every page, and for the search in the navigation.
+  const page = getPage(useLocation().pathname);
+  // While the details of a piece are open, the page is named after it. The page that the build wrote out isn't.
+  const { collectionId, pieceId } = useCatalogPanel();
+  const piece = findPiece(catalogs, collectionId, pieceId);
+  const title = useHydrated() && piece ? `${piece.name} | ${SITE_NAME}` : page.title;
 
   return (
     <div className="flex min-h-svh flex-col">
-      <Seo {...getPage(pathname)} />
+      <Seo {...page} title={title} />
       <Navigation />
       <main id={MAIN_ID} tabIndex={-1} className="flex-1 outline-none">
         <Outlet />
@@ -40,7 +47,7 @@ export default function App({ Router = BrowserRouter, ...routerProps }) {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
-          <Route path="/catalogs" element={<CatalogPage />} />
+          <Route path={PAGES.catalog.pattern} element={<CatalogPage />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>

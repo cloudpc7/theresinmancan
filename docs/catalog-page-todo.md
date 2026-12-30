@@ -15,7 +15,7 @@ Each one gets its accessibility labels and Jest tests before the next one starts
 
 These can be built with what is already in `src/data/collections.json`.
 
-- [ ] **Available now**: every piece for sale in one place, above the collections. Today that is 13 of the 31.
+- [x] **Available now**: every piece for sale in one place, as a filter beside "All catalogs". Today that is 13 of the 31.
 - [ ] **Sold gallery**: the 18 sold pieces, to show the range of past work.
 
 ## Later, once the facts are in
@@ -29,7 +29,8 @@ The section makes no promise about any of these until they are settled. There is
 shipping or refund policy to copy from yet.
 
 - [ ] **Where**: which countries or states pieces ship to, and whether local pickup is possible
-- [ ] **Cost**: who pays, a flat price or by size and place, and any free shipping
+- [ ] **Cost**: who pays, a flat price or by size and place, and any free shipping. A flat price or a range goes in
+  `src/constants/shipping.js`. The cart and "Shipping and questions" then both show it.
 - [ ] **Sent within**: how many days after the order a finished piece is sent
 - [ ] **Arrives within**: the carrier, the usual delivery time, and whether there is tracking or insurance
 - [ ] **Broken on arrival**: refund or repair, how soon to report it, and whether a photo is needed

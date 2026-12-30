@@ -16,7 +16,7 @@ The page updates as soon as you save a file. It shows the same pieces as the liv
 
 The pieces and collections are in a database. Open [the inventory in the Firebase console](https://console.firebase.google.com/project/resinmancan/firestore/databases/-default-/data) with an account that can open the project. A change shows the next time someone opens or reloads the site, so you don't have to put the site online again.
 
-**Mark a piece as sold:** under `pieces`, choose the piece and change `sold` to `true`. The catalog then shows it as sold, after the pieces that are still for sale. If the piece is also on the home page, [replace it there](#change-the-pieces-on-the-home-page). Don't delete a sold piece, unless it should disappear from the catalog.
+**Mark a piece as sold:** under `pieces`, choose the piece and change `sold` to `true`. The catalog then shows it as sold, after the pieces that are still for sale. If the piece is also [on the home page or at the top of the catalog](#change-the-pieces-on-the-home-page), replace it there. Don't delete a sold piece, unless it should disappear from the catalog.
 
 **Change a price or a text:** choose the piece, and change `price` or one of the texts. The price is a number in US dollars, without the $ sign.
 
@@ -36,6 +36,7 @@ The pieces and collections are in a database. Open [the inventory in the Firebas
    | `size` | string | 6 inches tall |
    | `light` | string | Warm LED nightstand light, included |
 
+   - The id becomes part of the piece's own address, `/catalogs/<collection>/<piece>`. Don't change it later, or links that people shared stop opening the piece.
    - `photoAlt` describes the photo for people who can't see it.
    - `thumb` is the name of the photo file. Without one, the piece shows an icon.
    - Leave out `size` or `light` if you don't know it.
@@ -64,7 +65,9 @@ To show the changes online, see [docs/going-live.md](docs/going-live.md).
 
 ### Change the pieces on the home page
 
-The home page shows the pieces listed in [src/constants/products.js](src/constants/products.js). A featured piece that is sold says so, so replace it there when it sells. A new one needs a larger `photo` with a clear background, about 800 pixels wide. The featured cards also need a short `description`.
+The home page shows the pieces listed in [src/constants/products.js](src/constants/products.js), in the cards and in the carousel. A featured piece that is sold says so, so replace it there when it sells. A new one needs a larger `photo` with a clear background, about 800 pixels wide. The featured cards also need a short `description`.
+
+The large photo at the top of the home page and of the catalog has a piece in front of it: the cheetah pyramid and the crystal elephant. To show another one, change the photo, its description and its size in [home/Hero.jsx](src/app/pages/home/Hero.jsx) or [catalogs/Hero.jsx](src/app/pages/catalogs/Hero.jsx). The photo needs a clear background, with nothing under the piece.
 
 ## Change the texts
 
@@ -73,6 +76,7 @@ The home page shows the pieces listed in [src/constants/products.js](src/constan
 | Email address and Instagram | [src/constants/contact.js](src/constants/contact.js) |
 | About Jose | [src/app/pages/home/about.jsx](src/app/pages/home/about.jsx) |
 | Care tips and kinds of light | [src/constants/careGuide.js](src/constants/careGuide.js) |
+| What shipping costs, in the cart and the catalog | [src/constants/shipping.js](src/constants/shipping.js) |
 | Shipping and questions | [src/app/pages/catalogs/ShippingAndQuestions.jsx](src/app/pages/catalogs/ShippingAndQuestions.jsx) |
 | Titles and descriptions in search results | [src/constants/pages.js](src/constants/pages.js) |
 | Colors and text sizes | [src/theme/theme.css](src/theme/theme.css) |
@@ -80,7 +84,7 @@ The home page shows the pieces listed in [src/constants/products.js](src/constan
 ## Before taking orders
 
 - **Payment:** Checkout isn't connected to anything yet. On the live site it says it isn't working, and offers to order by email. [What a developer has to build](docs/catalog-page-todo.md#checkout-and-receipt-still-to-do)
-- **Shipping and returns:** the site only says how to ask. [What to decide](docs/catalog-page-todo.md#shipping-still-to-decide)
+- **Shipping and returns:** the site only says how to ask. Once the price is known, put it in [src/constants/shipping.js](src/constants/shipping.js), and the cart and the catalog both show it. [What else to decide](docs/catalog-page-todo.md#shipping-still-to-decide)
 - **Care tips:** they are general advice for epoxy resin. Check that they are right for yours.
 
 ## Put it online

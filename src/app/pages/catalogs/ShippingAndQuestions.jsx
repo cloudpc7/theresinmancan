@@ -1,7 +1,9 @@
 import ContactList from '../../../components/ContactList.jsx';
+import { SHIPPING_RATE } from '../../../constants/shipping.js';
 import { getShippingLink } from '../../../utils/contact.js';
 
-// The shipping terms are not decided yet, so this only says how to ask. What is still open: docs/catalog-page-todo.md.
+// It says what shipping costs once constants/shipping.js has a rate, and only how to ask until then.
+// What is still open: docs/catalog-page-todo.md.
 // From lg the cards sit beside the text, in the same columns as Care and lighting.
 export default function ShippingAndQuestions() {
   return (
@@ -14,7 +16,8 @@ export default function ShippingAndQuestions() {
           Shipping and questions
         </h2>
         <p className="max-w-170 text-body lg:text-body-lg">
-          Ask about shipping before you buy. Say which piece you like and where it should go. Any other question about a
+          {SHIPPING_RATE ? `Shipping costs ${SHIPPING_RATE}. Need something else? ` : 'Ask about shipping before you buy. '}
+          Say which piece you like and where it should go. Any other question about a
           piece is welcome too.
         </p>
       </div>

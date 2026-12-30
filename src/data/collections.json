@@ -123,7 +123,9 @@
       "group": "ocean",
       "photo": "catalog-seashell.webp",
       "photoAlt": "A pearly spiral seashell inside a turquoise resin pyramid",
-      "pieces": []
+      "pieces": [
+        "turquoise-pearlescent-shell-pyramid"
+      ]
     },
     {
       "id": "marble-dreams",

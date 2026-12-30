@@ -1,11 +1,12 @@
 import { useRef, useState } from 'react';
+import { Link } from 'react-router';
 import Button from '../../../components/Button.jsx';
 import Icon from '../../../components/Icon.jsx';
 import { CAROUSEL_IDS } from '../../../constants/products.js';
 import { useInventory } from '../../../hooks/useInventory.js';
 import { getSlideOffset, getSwipeStep, wrapIndex } from '../../../utils/carousel.js';
 import { classNames } from '../../../utils/classNames.js';
-import { BUILT_IN_INVENTORY, pickProducts } from '../../../utils/inventory.js';
+import { BUILT_IN_INVENTORY, getCatalogLink, pickProducts } from '../../../utils/inventory.js';
 
 const COUNT = CAROUSEL_IDS.length;
 
@@ -40,7 +41,8 @@ function ArrowButton({ label, path, className, onClick }) {
 // limited by the window's height (--pad is the space above and below) so the whole section fits.
 // From 1800px (112.5rem) wide, the text grows too.
 export default function HomeCatalog() {
-  const sculptures = getSculptures(useInventory().products);
+  const { products, catalogs } = useInventory();
+  const sculptures = getSculptures(products);
   const [current, setCurrent] = useState(0);
   const touchStart = useRef(null);
   const move = (step) => setCurrent((index) => wrapIndex(index + step, COUNT));
@@ -67,6 +69,7 @@ export default function HomeCatalog() {
           {sculptures.map(({ id, name, photo, photoAlt }, index) => {
             const offset = getSlideOffset(index, current, COUNT);
             const isCurrent = offset === 0;
+            const link = isCurrent && getCatalogLink(catalogs, id);
             return (
               <div
                 key={id}
@@ -78,6 +81,14 @@ export default function HomeCatalog() {
                 )}
               >
                 <img src={photo} alt={photoAlt} loading="lazy" draggable={false} className="size-full object-contain" />
+                {link && (
+                  <Link
+                    to={link}
+                    aria-label={`View details: ${name}`}
+                    draggable={false}
+                    className="absolute inset-0 rounded-panel focus-visible:outline-3 focus-visible:outline-primary-300"
+                  />
+                )}
                 {/* For the mouse and touch only. Keyboards and screen readers use the arrows, which do the same. */}
                 {!isCurrent && (
                   <button

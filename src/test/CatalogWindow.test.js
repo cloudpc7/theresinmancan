@@ -34,6 +34,32 @@ test('shows the photo of each piece, or an icon when there is none', () => {
   expect(moon.queryByRole('img')).not.toBeInTheDocument();
 });
 
+test('marks which pieces are for sale and which are sold, and fades the photo of a sold one', () => {
+  const [moon, sun] = renderWindow();
+  expect(moon.getByText('Available')).toHaveClass('rounded-full', 'bg-gold-100');
+  expect(sun.getByText('Sold')).toHaveClass('rounded-full', 'bg-neutral-border');
+  expect(sun.getByRole('img')).toHaveClass('opacity-60');
+});
+
+test('the photo of a piece for sale is not faded', () => {
+  renderWithProviders(
+    <CatalogWindow catalog={{ ...CATALOG, pieces: [{ ...CATALOG.pieces[1], sold: false }] }} open onClose={jest.fn()} onSelect={jest.fn()} />,
+  );
+  expect(screen.getByRole('img')).not.toHaveClass('opacity-60');
+});
+
+// Fingers need 44px.
+test('the small "Add to cart" button is tall enough to tap', () => {
+  const [moon] = renderWindow();
+  expect(moon.getByRole('button', { name: 'Add to cart: Moon Owl' })).toHaveClass('min-h-11');
+});
+
+test('a collection with no pieces offers to ask about one', () => {
+  renderWithProviders(<CatalogWindow catalog={{ ...CATALOG, pieces: [] }} open onClose={jest.fn()} onSelect={jest.fn()} />);
+  expect(screen.queryByRole('list')).not.toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Ask about a piece' })).toHaveAttribute('href', 'mailto:theresinmancan@gmail.com?subject=A%20piece%20for%20Owls');
+});
+
 test('keeps visitors on this site: no links to a store', () => {
   renderWindow();
   expect(screen.queryByRole('link')).not.toBeInTheDocument();

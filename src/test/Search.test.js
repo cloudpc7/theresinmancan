@@ -16,8 +16,9 @@ test('lists matching sculptures as links to their collection on this site', asyn
   const link = within(results).getByRole('link', {
     name: 'Green Turtle over Turquoise Waters',
   });
-  expect(link).toHaveAttribute('href', '/catalogs?collection=oceanic-fantasy&piece=green-turtle-over-turquoise-waters');
+  expect(link).toHaveAttribute('href', '/catalogs/oceanic-fantasy/green-turtle-over-turquoise-waters');
   expect(link).not.toHaveAttribute('target');
+  expect(link).toHaveClass('focus-visible:outline-3', 'focus-visible:outline-primary-600');
 });
 
 test.each([

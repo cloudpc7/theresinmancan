@@ -1,21 +1,19 @@
 import { useRef, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import Cart from './Cart.jsx';
 import OrderReceipt from './OrderReceipt.jsx';
 import Button from '../../../components/Button.jsx';
 import EmptyNote from '../../../components/EmptyNote.jsx';
 import { CATALOG_LINK } from '../../../constants/navigation.js';
-import { useInventory } from '../../../hooks/useInventory.js';
+import { useCartPieces } from '../../../hooks/useCartPieces.js';
 import { useCreateOrderMutation } from '../../../store/api/ordersApi.js';
-import { clearCart, removeFromCart, selectProductIds } from '../../../store/slices/cartSlice.js';
+import { clearCart, removeFromCart } from '../../../store/slices/cartSlice.js';
 import { getAvailable } from '../../../utils/catalogs.js';
-import { pickProducts } from '../../../utils/inventory.js';
 
 export default function CartPage() {
   const dispatch = useDispatch();
   const sectionRef = useRef(null);
-  const { products } = useInventory();
-  const pieces = pickProducts(products, useSelector(selectProductIds));
+  const pieces = useCartPieces();
   const [message, setMessage] = useState('');
   const [createOrder, { data: order, isLoading, isError }] = useCreateOrderMutation();
   const [receiptOpen, setReceiptOpen] = useState(false);
@@ -44,7 +42,7 @@ export default function CartPage() {
       ref={sectionRef}
       tabIndex={-1}
       aria-labelledby="cart-title"
-      className="flex flex-col gap-6 px-5 py-8 font-body text-body text-black outline-none lg:gap-8 lg:px-[max(5.556vw,(100vw-133rem)/2)] lg:py-20"
+      className="flex flex-col gap-6 px-5 py-8 font-body text-body text-black outline-none lg:gap-8 lg:px-[max(8.333vw,(100vw-133rem)/2)] lg:py-20"
     >
       <div className="flex flex-col gap-2">
         <h1 id="cart-title" className="font-display text-h1-mobile text-primary-950 lg:text-h1 min-[150rem]:text-display">

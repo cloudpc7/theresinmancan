@@ -4,6 +4,10 @@
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "cleanUrls": true,
     "trailingSlash": false,
+    "rewrites": [
+      { "source": "/catalogs/*", "destination": "/catalogs/index.html" },
+      { "source": "/catalogs/*/*", "destination": "/catalogs/index.html" }
+    ],
     "headers": [
       {
         "source": "**",

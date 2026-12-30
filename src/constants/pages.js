@@ -13,6 +13,7 @@ export const SHARE_IMAGE = {
 // Every page, and what search results and shared links say about it.
 // Keep a title under 60 characters and a description under 155: longer ones are cut off.
 // hidden: stays out of search results and the sitemap.
+// pattern: for a page that has more than one address. path is then the one that search engines show.
 export const PAGES = {
   home: {
     path: '/',
@@ -22,6 +23,7 @@ export const PAGES = {
   },
   catalog: {
     path: '/catalogs',
+    pattern: '/catalogs/:collectionId?/:pieceId?',
     title: 'Catalog | The Resin Man Can',
     description:
       'Browse one-of-a-kind resin pyramids, spheres and coasters with turtles, butterflies, dolphins and dandelions inside, or ask for a custom piece.',
@@ -42,4 +44,4 @@ export const PAGES = {
 };
 
 // The first match counts, so notFound has to stay last.
-export const getPage = (pathname) => Object.values(PAGES).find(({ path }) => matchPath(path, pathname));
+export const getPage = (pathname) => Object.values(PAGES).find(({ path, pattern = path }) => matchPath(pattern, pathname));

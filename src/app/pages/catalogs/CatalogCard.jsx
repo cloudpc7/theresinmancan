@@ -1,9 +1,11 @@
 import { useId } from 'react';
 import TextLink from '../../../components/TextLink.jsx';
 import { classNames } from '../../../utils/classNames.js';
-import { getCatalogStatus } from '../../../utils/catalogs.js';
+import { getCatalogStatus, isSoldOut } from '../../../utils/catalogs.js';
+import { getCustomLink } from '../../../utils/contact.js';
 
-// The whole card opens the collection. Under the mouse, while pressed, and on keyboard focus ("lit"),
+// The whole card opens the collection. When everything in it is sold, it starts an email for a custom piece instead.
+// Under the mouse, while pressed, and on keyboard focus ("lit"),
 // only the photo lifts and the link darkens. The card itself stays still.
 // --stage is the width of the dark square behind the photo. Everything else is sized and placed from it, so the card keeps
 // the design's proportions on any screen. --shift is how far the photo sits up and in from the square.
@@ -58,16 +60,22 @@ export default function CatalogCard({ catalog, photoOnRight, onOpen }) {
           {getCatalogStatus(pieces)}
         </p>
         <p className="text-body text-black lg:text-body-lg 2xl:text-body min-[112.5rem]:text-body-lg">{description}</p>
-        <TextLink
-          as="button"
-          cover
-          type="button"
-          aria-haspopup="dialog"
-          aria-label={`View collection: ${name}`}
-          onClick={onOpen}
-        >
-          View collection
-        </TextLink>
+        {isSoldOut(pieces) ? (
+          <TextLink cover aria-label={`Ask for one like this: ${name}`} href={getCustomLink(`piece like ${name}`)}>
+            Ask for one like this
+          </TextLink>
+        ) : (
+          <TextLink
+            as="button"
+            cover
+            type="button"
+            aria-haspopup="dialog"
+            aria-label={`View collection: ${name}`}
+            onClick={onOpen}
+          >
+            View collection
+          </TextLink>
+        )}
       </div>
     </article>
   );

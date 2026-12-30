@@ -156,7 +156,7 @@ describe('searching for a piece', () => {
   test('opens its details on the catalog page, every time', async () => {
     const { user } = renderApp();
     await searchFor(user, 'Silver Surfer Turtle');
-    expect(window.location.pathname).toBe('/catalogs');
+    expect(window.location.pathname).toBe('/catalogs/oceanic-fantasy/silver-surfer-turtle');
     const collection = screen.getByRole('dialog', { name: 'Oceanic Fantasy' });
     expect(within(collection).getByRole('heading', { name: 'Silver Surfer Turtle' })).toBeInTheDocument();
 
@@ -167,7 +167,108 @@ describe('searching for a piece', () => {
   });
 });
 
-test.each(['/', '/catalogs', '/catalogs?collection=oceanic-fantasy'])('nothing on %s links to the Shopify store', (path) => {
+describe('the address of a piece', () => {
+  const PYRAMIDS = 'Pyramids, Pyramids and More Pyramids';
+  const EDISON = 'Edison Bulb Warm Light Pyramid';
+  const panel = () => within(screen.getByRole('dialog', { name: PYRAMIDS }));
+  const details = () => panel().queryByRole('heading', { level: 3, name: EDISON });
+  const expectAddress = (address) => waitFor(() => expect(window.location.pathname).toBe(address));
+  const expectClosed = () => waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+
+  const openFromCollection = async () => {
+    const page = renderApp('/catalogs');
+    await page.user.click(screen.getByRole('button', { name: `View collection: ${PYRAMIDS}` }));
+    await expectAddress('/catalogs/pyramids');
+    await page.user.click(panel().getByRole('button', { name: `View details: ${EDISON}` }));
+    await expectAddress('/catalogs/pyramids/edison-bulb-warm-light-pyramid');
+    expect(details()).toBeInTheDocument();
+    return page;
+  };
+
+  test('Back closes the details, then the collection, and stays on the catalog', async () => {
+    await openFromCollection();
+    window.history.back();
+    await expectAddress('/catalogs/pyramids');
+    await waitFor(() => expect(details()).not.toBeInTheDocument());
+    expect(panel().getByRole('button', { name: `View details: ${EDISON}` })).toHaveFocus();
+    window.history.back();
+    await expectAddress('/catalogs');
+    await expectClosed();
+  });
+
+  test('closing returns to the catalog, and Back then does not open the details again', async () => {
+    const { user } = renderApp('/');
+    await user.click(linkIn('Main', 'Catalog'));
+    await user.click(screen.getByRole('button', { name: `View collection: ${PYRAMIDS}` }));
+    await user.click(panel().getByRole('button', { name: `View details: ${EDISON}` }));
+    await user.click(panel().getByRole('button', { name: 'Close' }));
+    await expectAddress('/catalogs');
+    await expectClosed();
+    window.history.back();
+    await expectAddress('/');
+  });
+
+  test('clicking Close twice goes back only once', async () => {
+    const { user } = renderApp('/');
+    await user.click(linkIn('Main', 'Catalog'));
+    await user.click(screen.getByRole('button', { name: `View collection: ${PYRAMIDS}` }));
+    const close = panel().getByRole('button', { name: 'Close' });
+    close.click();
+    close.click();
+    await expectClosed();
+    await new Promise((resolve) => setTimeout(resolve, 50)); // A second step back would arrive in this time.
+    expect(window.location.pathname).toBe('/catalogs');
+  });
+
+  test('"Back to all pieces" does the same as Back, so there is only one step for each window', async () => {
+    const { user } = await openFromCollection();
+    await user.click(panel().getByRole('button', { name: 'Back to all pieces' }));
+    await expectAddress('/catalogs/pyramids');
+    await panel().findByRole('list', { name: 'Pieces' });
+    await user.click(panel().getByRole('button', { name: 'Close' }));
+    await expectAddress('/catalogs');
+    await expectClosed();
+  });
+
+  test('from a link, closing it leads to the catalog and Back to where you came from', async () => {
+    const { user } = renderApp('/');
+    await user.click(screen.getByRole('link', { name: 'View details: Turquoise Pearlescent Shell Pyramid' }));
+    await expectAddress('/catalogs/pyramids/turquoise-pearlescent-shell-pyramid');
+    await user.click(panel().getByRole('button', { name: 'Back to all pieces' }));
+    await expectAddress('/catalogs/pyramids');
+    await user.click(panel().getByRole('button', { name: 'Close' }));
+    await expectAddress('/catalogs');
+    await expectClosed();
+    window.history.back();
+    await expectAddress('/');
+  });
+
+  test('opening and closing it leaves the page where it was scrolled', async () => {
+    const { user } = await openFromCollection();
+    await user.click(panel().getByRole('button', { name: 'Close' }));
+    await expectClosed();
+    expect(scrollTo).not.toHaveBeenCalled();
+  });
+
+  test('is also what "Available now" opens, and closing it keeps that list', async () => {
+    const { user } = renderApp('/catalogs');
+    await user.click(screen.getByRole('button', { name: 'Available now' }));
+    await user.click(screen.getByRole('link', { name: EDISON }));
+    await expectAddress('/catalogs/pyramids/edison-bulb-warm-light-pyramid');
+    await user.click(panel().getByRole('button', { name: 'Close' }));
+    await expectAddress('/catalogs');
+    await expectClosed();
+    expect(screen.getByRole('link', { name: EDISON })).toBeInTheDocument();
+    expect(scrollTo).not.toHaveBeenCalled();
+  });
+
+  test('with too many parts is an address without a page', () => {
+    renderApp('/catalogs/pyramids/edison-bulb-warm-light-pyramid/more');
+    expect(screen.getByRole('heading', { level: 1, name: 'Page not found' })).toBeInTheDocument();
+  });
+});
+
+test.each(['/', '/catalogs', '/catalogs/oceanic-fantasy'])('nothing on %s links to the Shopify store', (path) => {
   const { container } = renderApp(path);
   expect(container.querySelectorAll('a[href*="shopify"]')).toHaveLength(0);
 });
@@ -186,7 +287,7 @@ describe('View cart', () => {
   });
 
   test('closes the collection window it was in', async () => {
-    const { user } = renderApp('/catalogs?collection=oceanic-fantasy&piece=silver-surfer-turtle');
+    const { user } = renderApp('/catalogs/oceanic-fantasy/silver-surfer-turtle');
     const piece = within(screen.getByRole('dialog'));
     await user.click(piece.getByRole('button', { name: /^Back to all pieces/ }));
     await user.click(piece.getAllByRole('button', { name: /^Add to cart/ })[0]);
@@ -201,7 +302,7 @@ describe('View cart', () => {
     await user.click(screen.getByRole('link', { name: 'View cart' }));
     await user.click(screen.getByRole('link', { name: 'Keep shopping' }));
     expect(window.location.pathname).toBe('/catalogs');
-    await user.click(linkIn('Main', 'Cart'));
+    await user.click(linkIn('Main', 'Cart, 1 item'));
     expect(inCart()).toHaveLength(1);
   });
 });

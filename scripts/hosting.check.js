@@ -10,7 +10,8 @@ const getHeader = async (path, name) => (await open(path)).headers.get(name);
 for (const [path, title] of [
   ['/', 'The Resin Man Can | One-of-a-kind resin art'],
   ['/catalogs', 'Catalog | The Resin Man Can'],
-  ['/catalogs?collection=oceanic-fantasy', 'Catalog | The Resin Man Can'],
+  ['/catalogs/oceanic-fantasy', 'Catalog | The Resin Man Can'],
+  ['/catalogs/oceanic-fantasy/silver-surfer-turtle', 'Catalog | The Resin Man Can'],
   ['/cart', 'Cart | The Resin Man Can'],
 ]) {
   test(`${path} opens its own page`, async () => {
@@ -28,11 +29,13 @@ for (const path of ['/catalogs/', '/catalogs/index.html']) {
   });
 }
 
-test('an address that does not exist answers with status 404 and "Page not found"', async () => {
-  const response = await open('/catalgs');
-  assert.equal(response.status, 404);
-  assert.match(await response.text(), /<h1[^>]*>Page not found<\/h1>/);
-});
+for (const path of ['/catalgs', '/catalogs/oceanic-fantasy/silver-surfer-turtle/more']) {
+  test(`${path} does not exist, so it answers with status 404 and "Page not found"`, async () => {
+    const response = await open(path);
+    assert.equal(response.status, 404);
+    assert.match(await response.text(), /<h1[^>]*>Page not found<\/h1>/);
+  });
+}
 
 // The site must never thank someone for an order that nobody received.
 test('an order is not accepted while there is no backend', async () => {

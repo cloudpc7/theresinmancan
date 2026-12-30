@@ -30,8 +30,8 @@ afterEach(() => {
   globalThis.fetch = realFetch;
 });
 
-const openFrog = `/catalogs?collection=${FLOWERS.id}&piece=${FROG.id}`;
-const openFlowers = `/catalogs?collection=${FLOWERS.id}`;
+const openFlowers = `/catalogs/${FLOWERS.id}`;
+const openFrog = `${openFlowers}/${FROG.id}`;
 const panel = () => within(screen.getByRole('dialog'));
 const row = (name) => within(panel().getByRole('button', { name: `View details: ${name}` }).closest('li'));
 const collectionNames = () =>
@@ -97,11 +97,19 @@ describe('the catalog', () => {
     expect(collectionNames().at(-1)).toBe('Foxes');
   });
 
+  test('"Available now" leaves out a piece as soon as the database says it is sold', async () => {
+    answerWithInventory({ pieces: { [FROG.id]: { sold: true } } });
+    const { user } = renderWithProviders(<CatalogPage />);
+    await user.click(screen.getByRole('button', { name: 'Available now' }));
+    await waitFor(() => expect(screen.queryByRole('article', { name: FROG.name })).not.toBeInTheDocument());
+    expect(screen.getByRole('article', { name: TURTLE.name })).toBeInTheDocument();
+  });
+
   test('a link to a new collection opens it once the database has answered', async () => {
     answerWithInventory({
       collections: { foxes: { name: 'Foxes', description: 'Only foxes.', group: 'garden', photo: 'catalog-pyramids.webp', photoAlt: 'A fox', pieces: [], order: 9 } },
     });
-    renderWithProviders(<CatalogPage />, { route: '/catalogs?collection=foxes' });
+    renderWithProviders(<CatalogPage />, { route: '/catalogs/foxes' });
     expect(await screen.findByRole('dialog', { name: 'Foxes' })).toBeInTheDocument();
   });
 });
@@ -130,10 +138,14 @@ describe('the home page', () => {
   // It only shows photos of past work, and needs three to go around.
   test('the carousel keeps its three sculptures when one is gone', async () => {
     answerWithInventory({ pieces: { [TURTLE.id]: null } });
-    renderWithProviders(<HomePage />);
+    const { user } = renderWithProviders(<HomePage />);
     await settle();
     const carousel = within(screen.getByRole('region', { name: 'Explore the catalog' }));
-    expect(carousel.getByText(TURTLE.name)).toHaveTextContent('sculpture 1 of 3');
+    expect(carousel.getByText(/, sculpture 1 of 3$/)).toBeInTheDocument();
+    // The turtle is the last one. It has no details to open any more.
+    await user.click(carousel.getByRole('button', { name: 'Previous sculpture' }));
+    expect(carousel.getByText(TURTLE.name)).toHaveTextContent('sculpture 3 of 3');
+    expect(carousel.queryByRole('link', { name: /^View details/ })).not.toBeInTheDocument();
   });
 });
 

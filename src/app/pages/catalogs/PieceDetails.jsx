@@ -4,6 +4,7 @@ import AddedToCart from '../../../components/AddedToCart.jsx';
 import Button from '../../../components/Button.jsx';
 import FontAwesomeIcon from '../../../components/FontAwesomeIcon.jsx';
 import PiecePhoto from '../../../components/PiecePhoto.jsx';
+import PieceStatus from '../../../components/PieceStatus.jsx';
 import { useAddToCart } from '../../../hooks/useAddToCart.js';
 import { formatCurrency } from '../../../utils/FormatCurrency.js';
 
@@ -44,7 +45,7 @@ export default function PieceDetails({ piece, onBack, onKeepShopping }) {
         <h3 className="font-display text-h2 text-primary-950">{name}</h3>
         <div className="flex items-center gap-3">
           <p className="text-h3">{formatCurrency(price)}</p>
-          <p className="rounded-full bg-gold-100 px-3 py-1 text-body-sm text-primary-950">{sold ? 'Sold' : 'Available'}</p>
+          <PieceStatus sold={sold} />
         </div>
       </div>
 

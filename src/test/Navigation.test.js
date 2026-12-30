@@ -1,5 +1,6 @@
-import { renderWithProviders, screen, within, expectNoA11yViolations } from '@test-utils';
+import { act, renderWithProviders, screen, within, expectNoA11yViolations } from '@test-utils';
 import Navigation from '../components/Navigation.jsx';
+import { addToCart, removeFromCart } from '../store/slices/cartSlice.js';
 
 const button = (name) => screen.getByRole('button', { name });
 const mainNav = () => within(screen.getByRole('navigation', { name: 'Main' }));
@@ -31,6 +32,51 @@ test.each([
   renderWithProviders(<Navigation />, { route });
   const current = mainNav().getAllByRole('link').filter((link) => link.getAttribute('aria-current') === 'page');
   expect(current).toEqual([mainNav().getByRole('link', { name })]);
+});
+
+describe('the number of pieces in the cart', () => {
+  const FROG = 'the-happy-frog';
+  const TURTLE = 'green-turtle-over-turquoise-waters';
+  const renderWithCart = (productIds) => renderWithProviders(<Navigation />, { preloadedState: { cart: { productIds } } });
+
+  // Phones have a cart link beside the Menu button too.
+  test.each([
+    [[], 'Cart', null],
+    [[FROG], 'Cart, 1 item', '1'],
+    [[FROG, TURTLE], 'Cart, 2 items', '2'],
+  ])('with %j in it, both cart links are called "%s"', (productIds, name, count) => {
+    renderWithCart(productIds);
+    const links = screen.getAllByRole('link', { name });
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/cart', '/cart']);
+    links.forEach((link) => {
+      const badge = within(link).queryByText(/^\d+$/);
+      expect(badge?.textContent ?? null).toBe(count);
+      if (badge) expect(badge).toHaveClass('bg-gold-400');
+    });
+  });
+
+  test('changes as soon as a piece is added or removed', () => {
+    const { store } = renderWithCart([]);
+    act(() => store.dispatch(addToCart(FROG)));
+    expect(mainNav().getByRole('link', { name: 'Cart, 1 item' })).toBeInTheDocument();
+    act(() => store.dispatch(removeFromCart(FROG)));
+    expect(mainNav().getByRole('link', { name: 'Cart' })).toBeInTheDocument();
+  });
+
+  // The cart page can't show it either.
+  test('leaves out a piece that is no longer in the inventory', () => {
+    renderWithCart([FROG, 'gone']);
+    expect(mainNav().getByRole('link', { name: 'Cart, 1 item' })).toBeInTheDocument();
+  });
+});
+
+test('every link and button shows a clear outline when Tab reaches it', () => {
+  renderWithProviders(<Navigation />, { preloadedState: { navigation: { openPanel: 'search' } } });
+  const all = [...screen.getAllByRole('link'), ...screen.getAllByRole('button')];
+  expect(all).toHaveLength(10);
+  all.forEach((element) => expect(element).toHaveClass('focus-visible:outline-3', 'focus-visible:outline-primary-600'));
+  // The search field is outlined around its box, which also holds the icon.
+  expect(screen.getByRole('search').firstChild).toHaveClass('focus-within:outline-3', 'focus-within:outline-primary-600');
 });
 
 test('the first Tab stop skips to the main content', async () => {

@@ -3,6 +3,11 @@ import Footer from '../components/Footer.jsx';
 
 const footer = () => within(screen.getByRole('contentinfo'));
 
+test('names the shop', () => {
+  renderWithProviders(<Footer />);
+  expect(footer().getByText('The Resin Man Can')).toBeInTheDocument();
+});
+
 test('credits the closing quote to the maker', () => {
   renderWithProviders(<Footer />);
   const quote = footer().getByRole('figure', { name: 'Jose Antonio Covarrubias' });
@@ -59,7 +64,7 @@ test('the copyright shows the current year', () => {
   jest.useFakeTimers({ now: new Date(2031, 5, 1) });
   renderWithProviders(<Footer />);
   jest.useRealTimers();
-  expect(footer().getByText('© 2031 TheResinManCan')).toBeInTheDocument();
+  expect(footer().getByText('© 2031 The Resin Man Can')).toBeInTheDocument();
 });
 
 test('has no accessibility violations', async () => {

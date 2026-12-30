@@ -50,6 +50,14 @@ test.each(['title', 'description'])('every page has its own %s, short enough for
   });
 });
 
+// A bookmark is named after the title.
+test('the title is the name of the piece while its details are open', async () => {
+  renderApp('/catalogs/oceanic-fantasy/silver-surfer-turtle');
+  expect(document.title).toBe('Silver Surfer Turtle | The Resin Man Can');
+  await userEvent.setup().click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Close' }));
+  expect(document.title).toBe('Catalog | The Resin Man Can');
+});
+
 test('a shared link shows the title and description of its page', () => {
   renderApp('/catalogs');
   expect(getMeta('og:title')).toBe(document.title);
@@ -97,12 +105,15 @@ describe('with a domain', () => {
     expect(getMeta('twitter:card')).toBe('summary_large_image');
   });
 
-  // An address with something after the "?" is still the same page.
-  test('a link that opens a collection counts as the catalog', () => {
-    process.env.VITE_SITE_URL = DOMAIN;
-    renderApp('/catalogs?collection=oceanic-fantasy');
-    expect(getCanonical()).toBe(`${DOMAIN}/catalogs`);
-  });
+  // They open over the catalog page, so search engines only need that one.
+  test.each(['/catalogs?utm_source=instagram', '/catalogs/oceanic-fantasy', '/catalogs/oceanic-fantasy/silver-surfer-turtle'])(
+    '%s counts as the catalog',
+    (path) => {
+      process.env.VITE_SITE_URL = DOMAIN;
+      renderApp(path);
+      expect(getCanonical()).toBe(`${DOMAIN}/catalogs`);
+    },
+  );
 
   test.each(HIDDEN)('%s still stays out of search results', (path) => {
     process.env.VITE_SITE_URL = DOMAIN;

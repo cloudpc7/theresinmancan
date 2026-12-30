@@ -1,40 +1,43 @@
+import { Link } from 'react-router';
 import AddedToCart from './AddedToCart.jsx';
 import Button from './Button.jsx';
 import Card from './Card.jsx';
+import PiecePhoto from './PiecePhoto.jsx';
 import { useAddToCart } from '../hooks/useAddToCart.js';
+import { OPEN_IN_PLACE } from '../hooks/useCatalogPanel.js';
+import { formatCurrency } from '../utils/FormatCurrency.js';
 
-// With a mouse on a wide screen, "Add to cart" fades in over the photo on hover or keyboard focus.
-// Everywhere else it sits under the description, because touch screens can't hover.
-// Once the piece is in the cart, the links to what comes next stay under the description on every screen.
-// A sold piece says so there instead, and has no button.
-export default function ProductCard({ id, name, description, photo, photoAlt, sold }) {
+// The title's ::after covers the card, so the photo opens the details too.
+function DetailsLink(props) {
+  return (
+    <Link
+      {...props}
+      className="outline-none after:absolute after:inset-0 after:rounded-small focus-visible:after:outline-3 focus-visible:after:-outline-offset-3 focus-visible:after:outline-primary-600"
+    />
+  );
+}
+
+// link: where the details of the piece are. Without one, the title is just text.
+// inCatalog: the card is on the catalog page, so the details open over the page it is on.
+// The button and the links under it sit above the link that covers the card. A sold piece says so there instead.
+export default function ProductCard({ id, name, price, description, photo, photoAlt, sold, link, inCatalog = false }) {
   const { buttonProps, message } = useAddToCart({ id, name });
 
   return (
     <Card
-      title={name}
-      className="group transition-colors duration-200 ease-out desktop-hover:hover:border-primary-700"
-      media={
-        <>
-          <img src={photo} alt={photoAlt} width={810} height={840} loading="lazy" className="size-full object-contain" />
-          {!sold && (
-            <div className="absolute inset-0 hidden items-end justify-center bg-linear-to-b from-primary-950/0 from-45% to-primary-950/85 pb-6 opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 group-has-focus-visible:opacity-100 desktop-hover:flex">
-              <Button variant="onDark" {...buttonProps} />
-            </div>
-          )}
-        </>
-      }
+      title={link ? <DetailsLink to={link} state={inCatalog ? OPEN_IN_PLACE : undefined}>{name}</DetailsLink> : name}
+      className="relative transition-colors duration-200 ease-out desktop-hover:hover:border-primary-700"
+      media={<PiecePhoto src={photo} alt={photoAlt} className="size-full text-display" />}
     >
-      <p className="text-body text-black min-[112.5rem]:text-body-lg">{description}</p>
+      {description && <p className="text-body text-black min-[112.5rem]:text-body-lg">{description}</p>}
+      <p className="text-body-lg text-primary-950">{formatCurrency(price)}</p>
       {sold ? (
         <p className="mt-auto pt-2 text-body-sm text-primary-700 min-[112.5rem]:text-body">Sold</p>
       ) : (
-        <>
-          <div className="mt-auto pt-2 desktop-hover:hidden">
-            <Button className="w-full" {...buttonProps} />
-          </div>
-          <AddedToCart message={message} className="justify-center pt-1 desktop-hover:mt-auto desktop-hover:justify-start" />
-        </>
+        <div className="relative z-10 mt-auto flex flex-col gap-3 pt-2">
+          <Button className="w-full" {...buttonProps} />
+          <AddedToCart message={message} canKeepShopping={!inCatalog} className="justify-center" />
+        </div>
       )}
     </Card>
   );

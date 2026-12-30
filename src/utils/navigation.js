@@ -5,6 +5,9 @@ export const getLinkProps = (to) => ({
   'aria-current': to.includes('#') ? 'false' : 'page',
 });
 
+// What the cart link is called, such as "Cart, 1 item".
+export const getCartLabel = (label, count) => (count ? `${label}, ${count} ${count === 1 ? 'item' : 'items'}` : label);
+
 // Shared props for a button that opens and closes a panel.
 export const getToggleProps = ({ isOpen, panelId, onToggle }) => ({
   type: 'button',
