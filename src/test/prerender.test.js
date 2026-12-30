@@ -95,6 +95,7 @@ describe('the browser takes the page over', () => {
     ['/', 'index.html'],
     ['/?utm_source=instagram', 'index.html'],
     ['/catalogs', 'catalogs/index.html'],
+    ['/catalogs/oceanic-fantasy', 'catalogs/index.html'],
     ['/cart', 'cart/index.html'],
     ['/catalgs', '404.html'],
   ])('%s keeps what is already on screen', async (address, file) => {
@@ -112,16 +113,19 @@ describe('the browser takes the page over', () => {
     expect(errors).toEqual([]);
   });
 
-  test('a link to a collection opens it', async () => {
-    await open('/catalogs?collection=oceanic-fantasy', 'catalogs/index.html');
+  // The hosting answers every address of a collection or piece with the catalog page.
+  test('a link to a piece opens its details', async () => {
+    await open('/catalogs/oceanic-fantasy/silver-surfer-turtle', 'catalogs/index.html');
     expect(errors).toEqual([]);
     await waitFor(() => expect(screen.getByRole('dialog', { name: /Oceanic Fantasy/ })).toBeInTheDocument());
+    expect(screen.getByRole('heading', { level: 3, name: 'Silver Surfer Turtle' })).toBeInTheDocument();
+    expect(document.title).toBe('Silver Surfer Turtle | The Resin Man Can');
   });
 
   test('a page built last year shows this year in the footer', async () => {
     expect(FILES['index.html']).not.toContain(`© ${new Date().getFullYear()}`);
     await open('/', 'index.html');
-    expect(screen.getByRole('contentinfo')).toHaveTextContent(`© ${new Date().getFullYear()} TheResinManCan`);
+    expect(screen.getByRole('contentinfo')).toHaveTextContent(`© ${new Date().getFullYear()} The Resin Man Can`);
   });
 
   // Some hosting answers every address with the home page.

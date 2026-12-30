@@ -11,10 +11,10 @@ test('has one main heading', () => {
   expect(headings[0]).toHaveAccessibleName(HERO_TITLE);
 });
 
-test('the hero describes its photo and links to the catalog', () => {
+test('the hero describes its photos and links to the catalog', () => {
   renderWithProviders(<HomePage />);
   const hero = within(screen.getByRole('region', { name: HERO_TITLE }));
-  expect(hero.getByRole('img')).toHaveAccessibleName(/jaguar/i);
+  expect(hero.getByRole('img', { name: /jaguar/i })).toBeInTheDocument();
   expect(hero.getByRole('link', { name: 'Shop sculptures' })).toHaveAttribute('href', '/catalogs');
 });
 
@@ -26,6 +26,17 @@ test('features three products in order', () => {
     'Black Cheetah Selenite Golden Pyramid',
     'Green Turtle over Turquoise Waters',
     'Elephant in front of Crystal Boulder Mountain',
+  ]);
+});
+
+test('each featured piece shows its price and opens its details in the catalog', () => {
+  renderWithProviders(<HomePage />);
+  const cards = screen.getAllByRole('article').map((article) => within(article));
+  expect(cards.map((card) => card.getByText(/^\$/).textContent)).toEqual(['$110', '$100', '$65']);
+  expect(cards.map((card) => card.getByRole('link').getAttribute('href'))).toEqual([
+    '/catalogs/pyramids/black-cheetah-selenite-golden-pyramid',
+    '/catalogs/oceanic-fantasy/green-turtle-over-turquoise-waters',
+    '/catalogs/natural-flowers-wildlife-and-more-collection/elephant-in-front-of-crystal-boulder-mountain',
   ]);
 });
 

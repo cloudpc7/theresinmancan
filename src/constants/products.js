@@ -6,8 +6,9 @@ export const FEATURED_IDS = [
 ];
 
 // The home page's carousel, in display order. Each piece needs a photo with a clear background and a photoAlt.
+// It starts with a piece that isn't in the featured cards above it.
 export const CAROUSEL_IDS = [
-  'green-turtle-over-turquoise-waters',
   'turquoise-pearlescent-shell-pyramid',
   'butterfly-dreams-standing-coaster',
+  'green-turtle-over-turquoise-waters',
 ];

@@ -11,7 +11,7 @@ test('is a section named after its heading', () => {
 
 test('introduces the maker', () => {
   renderWithProviders(<HomeAbout />);
-  expect(about().getByText(/^About: Jose Antonio Covarrubias, the maker behind The ResinManCan\./)).toBeInTheDocument();
+  expect(about().getByText(/^About: Jose Antonio Covarrubias, the maker behind The Resin Man Can\./)).toBeInTheDocument();
 });
 
 test('says who is in the photo', () => {

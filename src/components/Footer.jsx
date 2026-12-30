@@ -5,6 +5,7 @@ import Divider from './Divider.jsx';
 import FontAwesomeIcon from './FontAwesomeIcon.jsx';
 import { CONTACT_LINKS } from '../constants/contact.js';
 import { PAGE_LINKS } from '../constants/navigation.js';
+import { SITE_NAME } from '../constants/pages.js';
 import { useHydrated } from '../hooks/useHydrated.js';
 import { classNames } from '../utils/classNames.js';
 import { getLinkProps } from '../utils/navigation.js';
@@ -39,7 +40,7 @@ export default function Footer({ className }) {
   return (
     <footer
       className={classNames(
-        'flex flex-col gap-10 bg-primary-950 px-6 pt-14 pb-8 font-body text-body text-neutral-background md:px-10 lg:gap-14 lg:pt-22 xl:px-[8.333vw] min-[112.5rem]:text-body-lg',
+        'flex flex-col gap-10 bg-primary-950 px-6 pt-14 pb-8 font-body text-body text-neutral-background md:px-10 lg:gap-14 lg:px-[max(8.333vw,(100vw-133rem)/2)] lg:pt-22 min-[112.5rem]:text-body-lg',
         className,
       )}
     >
@@ -56,7 +57,7 @@ export default function Footer({ className }) {
 
       <div className="grid gap-8 md:grid-cols-[minmax(0,20rem)_auto_auto] md:justify-between min-[112.5rem]:grid-cols-[25rem_auto_auto]">
         <div className="flex flex-col gap-3">
-          <p className="font-display text-h3 min-[112.5rem]:text-h2">The ResinManCan</p>
+          <p className="font-display text-h3 min-[112.5rem]:text-h2">{SITE_NAME}</p>
           <p>To bring love, light, healing and potential through the beauty of art.</p>
         </div>
 
@@ -89,7 +90,7 @@ export default function Footer({ className }) {
       <Divider className="h-px bg-primary-700" />
 
       <p className="text-center text-body-sm text-primary-200 min-[112.5rem]:text-body">
-        © {year} TheResinManCan
+        © {year} {SITE_NAME}
       </p>
     </footer>
   );

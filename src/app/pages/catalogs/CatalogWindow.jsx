@@ -6,6 +6,7 @@ import Button from '../../../components/Button.jsx';
 import EmptyNote from '../../../components/EmptyNote.jsx';
 import FontAwesomeIcon from '../../../components/FontAwesomeIcon.jsx';
 import PiecePhoto from '../../../components/PiecePhoto.jsx';
+import PieceStatus from '../../../components/PieceStatus.jsx';
 import SidePanel from '../../../components/SidePanel.jsx';
 import TextLink from '../../../components/TextLink.jsx';
 import { useAddToCart } from '../../../hooks/useAddToCart.js';
@@ -20,7 +21,7 @@ function Piece({ piece, autoFocus, onSelect, onKeepShopping }) {
 
   return (
     <li className="group relative flex flex-wrap items-center gap-3 rounded-card border border-primary-200 bg-white p-3 transition-colors hover:border-primary-700 has-focus-visible:border-primary-700 sm:gap-4">
-      <PiecePhoto src={thumb} alt={photoAlt} className="size-20 rounded-thumb p-1 text-h2 sm:size-24" />
+      <PiecePhoto src={thumb} alt={photoAlt} faded={sold} className="size-20 rounded-thumb p-1 text-h2 sm:size-24" />
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <button
           type="button"
@@ -34,9 +35,9 @@ function Piece({ piece, autoFocus, onSelect, onKeepShopping }) {
         </button>
         <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
           <p className="text-body-lg">{formatCurrency(price)}</p>
-          {!sold && <Button variant="secondary" size="sm" className="relative z-10 whitespace-nowrap" {...buttonProps} />}
+          {!sold && <Button variant="secondary" size="sm" className="relative z-10 min-h-11 whitespace-nowrap" {...buttonProps} />}
         </div>
-        <p className="text-body-sm text-primary-700">{sold ? 'Sold' : 'Available'}</p>
+        <PieceStatus sold={sold} className="self-start" />
       </div>
       {!sold && (
         <AddedToCart
@@ -50,21 +51,17 @@ function Piece({ piece, autoFocus, onSelect, onKeepShopping }) {
 }
 
 // pieceId: the piece whose details are showing. Without one, it lists the whole collection.
-// onSelect gets the id of the piece to show, or null to go back to the list.
-export default function CatalogWindow({ catalog, pieceId, onSelect, open, onClose }) {
+// onSelect gets the id of the piece to show. onBack goes from its details to the list.
+export default function CatalogWindow({ catalog, pieceId, onSelect, onBack, open, onClose }) {
   const { name, description, pieces } = catalog;
   // Going back puts the focus on the piece you came from, which also scrolls to it.
-  const [lastPieceId, setLastPieceId] = useState(null);
+  const [lastPieceId, setLastPieceId] = useState(pieceId);
+  if (pieceId && pieceId !== lastPieceId) setLastPieceId(pieceId);
   const selected = pieces.find(({ id }) => id === pieceId);
-
-  const goBack = () => {
-    setLastPieceId(pieceId);
-    onSelect(null);
-  };
 
   return (
     <SidePanel open={open} onClose={onClose} title={name} subtitle={getCatalogStatus(pieces)}>
-      {selected && <PieceDetails piece={selected} onBack={goBack} onKeepShopping={onClose} />}
+      {selected && <PieceDetails piece={selected} onBack={onBack} onKeepShopping={onClose} />}
       {!selected && <p>{description}</p>}
       {!selected && pieces.length > 0 && (
         <ul aria-label="Pieces" className="flex flex-col gap-2 sm:gap-3">

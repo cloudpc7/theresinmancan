@@ -1,8 +1,11 @@
 import Button from '../../../components/Button.jsx';
 import Hero from '../../../components/Hero.jsx';
+import HeroPiece from '../../../components/HeroPiece.jsx';
 import jaguar from '../../../assets/optimized/hero-jaguar.webp';
 import jaguarSmall from '../../../assets/optimized/hero-jaguar-800.webp';
+import cheetahPyramid from '../../../assets/optimized/hero-piece-cheetah.webp';
 
+// The piece is for sale. When it sells, show another one here.
 export default function HomeHero() {
   return (
     <Hero
@@ -24,6 +27,15 @@ export default function HomeHero() {
           alt="A jaguar with golden eyes looking straight at you"
           fetchPriority="high"
           className="size-full object-cover object-right-top lg:object-[50%_8%]"
+        />
+      }
+      piece={
+        <HeroPiece
+          src={cheetahPyramid}
+          alt="A clear resin pyramid with a black and gold cheetah face, lit gold from below"
+          width={629}
+          height={682}
+          className="[--base:calc(100%-22rem)] [--cx:calc(1.5rem+var(--pw)/2)] [--pw:min(9rem,37vw)] md:[--base:calc(100%-29rem)] md:[--pw:15rem] lg:[--base:0px] lg:[--cx:52.5%] lg:[--pw:min(22vw,41svh,26rem)]"
         />
       }
     />

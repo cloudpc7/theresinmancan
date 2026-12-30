@@ -9,7 +9,7 @@ export default function NotFoundPage() {
   return (
     <section
       aria-labelledby="not-found-title"
-      className="px-5 py-8 font-body text-body text-black lg:px-[max(5.556vw,(100vw-133rem)/2)] lg:py-20"
+      className="px-5 py-8 font-body text-body text-black lg:px-[max(8.333vw,(100vw-133rem)/2)] lg:py-20"
     >
       <EmptyNote className="py-16 lg:py-24">
         <h1 id="not-found-title" className="font-display text-h1-mobile text-primary-950 lg:text-h1 min-[150rem]:text-display">

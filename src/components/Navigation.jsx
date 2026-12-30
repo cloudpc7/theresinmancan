@@ -4,25 +4,29 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Link, NavLink, useLocation } from 'react-router';
 import { animated, useReducedMotion, useSpring } from '@react-spring/web';
 import { faBars, faMagnifyingGlass, faXmark } from '@fortawesome/free-solid-svg-icons';
+import CountBadge from './CountBadge.jsx';
 import FontAwesomeIcon from './FontAwesomeIcon.jsx';
 import ProductSearch from './Search.jsx';
 import logo from '../assets/originals/logo.jpg';
 import { CART_LINK, PAGE_LINKS } from '../constants/navigation.js';
+import { useCartPieces } from '../hooks/useCartPieces.js';
 import { closePanel, selectOpenPanel, togglePanel } from '../store/slices/navigationSlice.js';
 import { classNames } from '../utils/classNames.js';
 import { IconLabel } from '../utils/IconLabel.jsx';
-import { closeAndRefocus, getLinkProps, getToggleProps, onEscape, onFocusLeave } from '../utils/navigation.js';
+import { closeAndRefocus, getCartLabel, getLinkProps, getToggleProps, onEscape, onFocusLeave } from '../utils/navigation.js';
 
+// links: count is a number to show on the icon, and name is what screen readers say when it isn't just the label.
 function NavList({ links, className }) {
   return (
     <ul className={classNames('flex flex-col md:flex-row', className)}>
-      {links.map(({ to, label, icon }) => (
+      {links.map(({ to, label, icon, count, name }) => (
         <li key={to}>
           <NavLink
             {...getLinkProps(to)}
-            className="group flex h-16 items-center gap-4 border-b border-neutral-border transition-colors hover:text-primary-950 md:h-auto md:gap-2 md:border-0"
+            aria-label={name}
+            className="group flex h-16 items-center gap-4 border-b border-neutral-border transition-colors hover:text-primary-950 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-primary-600 md:h-auto md:gap-2 md:border-0"
           >
-            <IconLabel icon={icon} label={label} />
+            <IconLabel icon={icon} label={label} count={count} />
           </NavLink>
         </li>
       ))}
@@ -35,6 +39,8 @@ export default function Navigation({ className }) {
   const dispatch = useDispatch();
   const { key: locationKey } = useLocation();
   const openPanel = useSelector(selectOpenPanel);
+  const cartCount = useCartPieces().length;
+  const cartName = getCartLabel(CART_LINK.label, cartCount);
   const menuOpen = openPanel === 'menu';
   const searchOpen = openPanel === 'search';
   const id = useId();
@@ -65,7 +71,7 @@ export default function Navigation({ className }) {
   return (
     <header
       className={classNames(
-        'relative z-10 flex h-16 items-center justify-between bg-neutral-background pl-4 pr-2 font-body text-primary-700 md:px-5 lg:h-28 lg:px-20',
+        'relative z-10 flex h-16 items-center justify-between bg-neutral-background pl-4 pr-2 font-body text-primary-700 md:px-5 lg:h-28 lg:px-[max(8.333vw,(100vw-133rem)/2)]',
         menuOpen && 'max-md:sticky max-md:top-0',
         className,
       )}
@@ -73,13 +79,14 @@ export default function Navigation({ className }) {
       onBlur={onFocusLeave(close)}
     >
       <a
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-20 focus:rounded-button focus:bg-primary-800 focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-20 focus:rounded-button focus:bg-primary-800 focus:px-4 focus:py-2 focus:text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
         href="#main-content"
       >
         Skip to main content
       </a>
 
-      <Link to="/" className="relative h-11 w-28 shrink-0 overflow-hidden lg:h-18 lg:w-46">
+      {/* The image has empty space beside its letters. From lg the margin puts the letters, not that space, on the page's left edge. */}
+      <Link to="/" className="relative h-11 w-28 shrink-0 overflow-hidden focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-primary-600 lg:-ml-3.25 lg:h-18 lg:w-46">
         <img
           src={logo}
           alt="The Resin Man Can, home"
@@ -90,8 +97,15 @@ export default function Navigation({ className }) {
       {/* Phones only. These come before the menu, so Tab goes from the Menu button into the menu. */}
       <div className="flex items-center gap-1 text-xl md:hidden">
         {!menuOpen && (
-          <Link to={CART_LINK.to} aria-label={CART_LINK.label} className="grid size-11 place-items-center text-base">
-            <FontAwesomeIcon icon={CART_LINK.icon} widthAuto />
+          <Link
+            to={CART_LINK.to}
+            aria-label={cartName}
+            className="grid size-11 place-items-center rounded-small text-base focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-primary-600"
+          >
+            <span className="relative">
+              <FontAwesomeIcon icon={CART_LINK.icon} widthAuto />
+              <CountBadge count={cartCount} />
+            </span>
           </Link>
         )}
         <button
@@ -101,7 +115,7 @@ export default function Navigation({ className }) {
             onToggle: () => dispatch(togglePanel('menu')),
           })}
           aria-label="Menu"
-          className="grid size-11 place-items-center"
+          className="grid size-11 place-items-center rounded-small focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-primary-600"
         >
           <FontAwesomeIcon icon={menuOpen ? faXmark : faBars} widthAuto />
         </button>
@@ -127,7 +141,7 @@ export default function Navigation({ className }) {
                 onToggle: () => dispatch(togglePanel('search')),
               })}
               tabIndex={searchOpen ? -1 : undefined}
-              className="group hidden items-center gap-2 transition-colors hover:text-primary-950 md:flex"
+              className="group hidden items-center gap-2 transition-colors hover:text-primary-950 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-primary-600 md:flex"
             >
               <IconLabel icon={faMagnifyingGlass} label="Search" />
             </button>
@@ -143,7 +157,7 @@ export default function Navigation({ className }) {
             </animated.div>
           </div>
 
-          <NavList links={[CART_LINK]} />
+          <NavList links={[{ ...CART_LINK, count: cartCount, name: cartName }]} />
         </div>
       </nav>
     </header>

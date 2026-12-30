@@ -23,7 +23,7 @@ export default function ProductSearch({ inputRef, onClose }) {
 
   return (
     <div role="search" className="relative font-body text-body text-primary-950">
-      <div className="flex h-11 items-center gap-2.5 overflow-hidden rounded-button border-2 border-primary-700 bg-white pr-2.5 pl-3.5 md:shadow-search">
+      <div className="flex h-11 items-center gap-2.5 overflow-hidden rounded-button border-2 border-primary-700 bg-white pr-2.5 pl-3.5 focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-primary-600 md:shadow-search">
         <FontAwesomeIcon icon={faMagnifyingGlass} widthAuto className="shrink-0 text-primary-700" />
         <Input
           ref={inputRef}
@@ -39,7 +39,7 @@ export default function ProductSearch({ inputRef, onClose }) {
             type="button"
             aria-label="Close search"
             onClick={onClose}
-            className="hidden size-7 shrink-0 place-items-center text-sm text-primary-700 md:grid"
+            className="hidden size-7 shrink-0 place-items-center rounded-field text-sm text-primary-700 focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-primary-600 md:grid"
           >
             <FontAwesomeIcon icon={faXmark} widthAuto />
           </button>
@@ -61,7 +61,7 @@ export default function ProductSearch({ inputRef, onClose }) {
               <li key={id}>
                 <Link
                   to={link}
-                  className="block rounded-field px-2.5 py-2 hover:bg-primary-50 focus-visible:bg-primary-50"
+                  className="block rounded-field px-2.5 py-2 hover:bg-primary-50 focus-visible:bg-primary-50 focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-primary-600"
                 >
                   {name}
                   {sold && <span className="text-body-sm text-primary-700"> Sold</span>}

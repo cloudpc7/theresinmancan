@@ -5,14 +5,17 @@ import { useLocation, useNavigationType } from 'react-router';
 // Links such as /#contact go to the element with that id, which needs tabIndex={-1}. Other links go to the top of the page.
 // It glides to a section of the page you are already on, unless animations are turned off on the computer.
 // The keyboard focus moves along, so the next Tab continues from there.
+// Opening and closing the panel over the catalog changes the address too, but the page behind it stays as it is.
 export function useNavigationScroll(mainId) {
-  const { hash, key, pathname } = useLocation();
+  const { hash, key, pathname, state } = useLocation();
+  const isInPlace = Boolean(state?.inPlace);
   const navigationType = useNavigationType();
   const lastPathname = useRef(null);
 
   useEffect(() => {
     const isSamePage = navigationType !== 'POP' && lastPathname.current === pathname;
     lastPathname.current = pathname;
+    if (isInPlace) return;
     const section = hash && document.getElementById(hash.slice(1));
     if (section) {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -24,5 +27,5 @@ export function useNavigationScroll(mainId) {
     if (navigationType === 'POP') return;
     window.scrollTo(0, 0);
     document.getElementById(mainId)?.focus({ preventScroll: true });
-  }, [hash, key, pathname, navigationType, mainId]);
+  }, [hash, key, pathname, isInPlace, navigationType, mainId]);
 }

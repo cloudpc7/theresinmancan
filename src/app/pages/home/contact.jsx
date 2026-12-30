@@ -24,7 +24,7 @@ export default function HomeContact() {
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-4 px-5 pt-8 pb-12 md:px-10 md:py-12 lg:px-[8.333vw] min-[112.5rem]:gap-6">
-        <h2 id="contact-title" className="font-display text-h1-mobile lg:text-h1 min-[112.5rem]:text-display">
+        <h2 id="contact-title" className="font-display text-h1-mobile text-primary-950 lg:text-h1 min-[112.5rem]:text-display">
           Contact and connect
         </h2>
         {/* The design's coral-600 is too light for text this size on phones and tablets, so they get the next shade. */}

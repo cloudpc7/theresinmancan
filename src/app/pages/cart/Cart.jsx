@@ -5,6 +5,7 @@ import PiecePhoto from '../../../components/PiecePhoto.jsx';
 import TextLink from '../../../components/TextLink.jsx';
 import { EMAIL } from '../../../constants/contact.js';
 import { CATALOG_LINK } from '../../../constants/navigation.js';
+import { SHIPPING_RATE } from '../../../constants/shipping.js';
 import { getAvailable } from '../../../utils/catalogs.js';
 import { getOrderLink, getShippingLink } from '../../../utils/contact.js';
 import { formatCurrency } from '../../../utils/FormatCurrency.js';
@@ -27,7 +28,7 @@ function CartLine({ piece, onRemove }) {
   );
 }
 
-// It says nothing about the cost of shipping or taxes yet: see docs/catalog-page-todo.md.
+// The cost of shipping shows once constants/shipping.js has one. It says nothing about taxes yet: see docs/catalog-page-todo.md.
 function OrderSummary({ pieces, onCheckout, checkingOut, checkoutFailed }) {
   const titleId = useId();
   const names = pieces.map(({ name }) => name);
@@ -40,12 +41,20 @@ function OrderSummary({ pieces, onCheckout, checkingOut, checkoutFailed }) {
       <h2 id={titleId} className="font-display text-h3 text-primary-950">
         Order summary
       </h2>
-      <dl className="flex items-center justify-between gap-4">
-        <dt className="text-body-lg">Subtotal</dt>
-        <dd className="font-display text-h3 text-primary-950">{formatCurrency(getSubtotal(pieces))}</dd>
+      <dl className="flex flex-col gap-2">
+        <div className="flex items-center justify-between gap-4">
+          <dt className="text-body-lg">Subtotal</dt>
+          <dd className="font-display text-h3 text-primary-950">{formatCurrency(getSubtotal(pieces))}</dd>
+        </div>
+        {SHIPPING_RATE && (
+          <div className="flex items-center justify-between gap-4">
+            <dt className="text-body-lg">Shipping</dt>
+            <dd className="text-body-lg text-primary-950">{SHIPPING_RATE}</dd>
+          </div>
+        )}
       </dl>
       <p className="border-t border-primary-200 pt-4">
-        Questions about shipping? Write to{' '}
+        {SHIPPING_RATE ? 'Need something else? Write to ' : 'Questions about shipping? Write to '}
         <TextLink href={getShippingLink(names)}>{EMAIL}</TextLink>
       </p>
       <Button loading={checkingOut} disabled={pieces.length === 0} onClick={onCheckout}>
